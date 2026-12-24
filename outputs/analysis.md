@@ -1,4 +1,6 @@
-# Analysis
+# Exploratory analysis (historical)
+
+**Interpretation superseded:** Neither L6H6 nor L0H5 is established as a factual-error-specific mechanism. See the root README and the Marie Curie case study for the subsequent controls.
 
 Model: `EleutherAI/gpt-neo-125M`. Context: "Marie Curie was a physicist who discovered radium. She was born in the".
 Metric: logit(' United') minus logit(' Poland').
@@ -18,7 +20,7 @@ No repetition penalty is applied.
 
 ## Input attribution
 
-Integrated Gradients completeness error: 21.1%.
+**Invalid attribution:** Integrated Gradients failed the completeness check (21.1% error for this prompt). The values below are retained only as historical diagnostics and must not be interpreted as token contributions.
 Positive values raise the metric. Attention columns describe information flow and
 are not causal evidence.
 

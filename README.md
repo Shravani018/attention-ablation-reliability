@@ -1,4 +1,3 @@
-
 # When Does Attention Head Ablation Mislead Factual Attribution?
 
 An empirical investigation of intervention reliability in GPT-Neo-125M using CounterFact. The study examines whether improvements in contrastive logits reflect better factual recall or disruption of next-token prediction.
@@ -22,7 +21,7 @@ The study uses GPT-Neo-125M and 200 CounterFact records across five factual rela
 | Held-out evaluation | 100 | 26 | 20,800 |
 | Total | 200 | | 78,400 |
 
-Each discovery and evaluation fact has two prompt formulations. The primary rate analysis uses the original prompts only, comprising 28,800 discovery and 10,400 held-out interventions.
+Each discovery and evaluation fact has two prompt formulations. The primary rate analysis uses the original prompts only, comprising 28,800 discovery and 10,400 held-out interventions (39,200 total). Median KL and ranking correlations reported here also use primary prompts.
 
 Four intervention conditions independently vary the replacement value and intervention position:
 
@@ -157,12 +156,12 @@ interpreting-transformer-hallucinations/
 
 The original Marie Curie investigation is retained separately to document the progression from the exploratory hypothesis to the systematic study.
 
-Published summary statistics, head effects, ranking correlations and scientific figures are retained in the repository. Raw intervention logs and generated datasets are excluded.
+Published summary statistics, head effects, ranking correlations and scientific figures are retained in the repository. The exact dataset manifest (`data/facts.json`) and compressed observations (`outputs/*/observations.csv.gz`) should also be tracked for reproducibility. Raw JSONL logs and uncompressed observations are excluded.
 
 ## Limitations
 
 - The investigation covers one small language model and a limited sample of factual associations.
-- Few primary prompts have correct baseline top-1 predictions, limiting the reliability of degradation estimates.
+- Only 3 of 50 discovery and 9 of 100 held-out primary prompts have correct baseline top-1 predictions, limiting the reliability of degradation estimates.
 - Discovery and held-out evaluation use different sets of heads. Aggregate differences cannot isolate dataset generalisation effects.
 - Bootstrap intervals account for fact-level dependence but not all uncertainty arising from head selection and control sampling.
 - Dedicated paraphrase stability analysis and threshold sensitivity analysis remain outside the reported scope.

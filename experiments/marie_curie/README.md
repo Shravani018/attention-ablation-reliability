@@ -14,11 +14,11 @@ Given the prompt `"Marie Curie was a physicist who discovered radium. She was bo
 | L6H6 dominates zero ablation | The contrastive logit difference decreases from 6.46 to −0.19. |
 | Zero ablation disrupts geographical predictions | Both target and foil probabilities collapse across all 15 evaluated comparisons. |
 | L6H6 is sensitive to the intervention design | Its effect decreases from 6.65 under all-position zero ablation to 0.01 under final-position mean ablation. |
-| L0H5 remains influential | Logit difference reductions of 3.82 under zero ablation and 2.65 under mean ablation. |
+| L0H5 is prompt- and intervention-sensitive | Original-prompt reductions of 3.82 under all-position zero, -0.06 under final-position zero and 2.65 under final-position mean replacement. |
 | Limited evidence for collective head importance | Eight of 100 random ten-head sets produce an effect at least as large as the selected set. |
 | Prompt construction introduces grammatical bias | `" United"` is a grammatical continuation after `"the"`; `" Poland"` is not. |
 
-The experiments do not establish L6H6 as a mechanism responsible for the factual error. L0H5 remains a candidate for further investigation.
+Neither L6H6 nor L0H5 is established as a mechanism specific to the factual error.
 
 ## Methods
 
@@ -51,11 +51,11 @@ The attribution script writes its results to `outputs/results.json`.
 
 - The analysis covers one model and a limited set of biographical prompts.
 - The original contrastive comparison confounds factual preference with grammatical compatibility.
-- Zero and mean ablation differ in both replacement value and intervention position, preventing direct isolation of either factor.
+- The initial zero-versus-mean comparison confounded replacement value and position. Subsequent final-position controls address this confound, but do not establish factual specificity.
 - Head selection and evaluation use the same primary prompt.
 - No activation or path patching is performed to establish a complete causal circuit.
 
-Further work requires grammatically matched prompts, position-matched ablation experiments and targeted investigation of L0H5.
+The expanded CounterFact study in the root README investigates whether the observed attribution failure generalises.
 
 ## References
 
@@ -64,4 +64,4 @@ Further work requires grammatically matched prompts, position-matched ablation e
 - Jain and Wallace (2019). *Attention is not Explanation.*
 ## Candidate-head validation
 
-Run `python experiments/marie_curie/head_validation.py` to compare L0H5 and L6H6 under all-position zero ablation, final-position zero ablation and final-position mean ablation. The script records absolute probabilities, foil rank, top-five predictions and contrastive effects for the original and article-free prompts. Reference prompts match the presence or absence of the final article. Results are written to `outputs/head_validation.json` and are not yet evaluated. This experiment does not establish a causal circuit or factual specificity.
+Run `python experiments/marie_curie/head_validation.py` to compare L0H5 and L6H6 under all-position zero ablation, final-position zero ablation and final-position mean ablation. The script records absolute probabilities, foil rank, top-five predictions and contrastive effects for the original and article-free prompts. Reference prompts match the presence or absence of the final article. Results are written to `outputs/head_validation.json`. On the original prompt, L6H6 effects are 6.65, 8.05 and 0.01 respectively; L0H5 effects are 3.82, -0.06 and 2.65. All-position zero replacement suppresses both answers for both heads. L0H5 mean replacement is prompt-dependent and does not consistently improve factual recall. This experiment does not establish a causal circuit or factual specificity.
