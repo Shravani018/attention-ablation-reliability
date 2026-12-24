@@ -1,0 +1,3002 @@
+[
+  {
+    "fact_id": 13592,
+    "subject": "yoruba religion",
+    "relation": "P30",
+    "prompt": "Yoruba religion is a part of the continent of",
+    "paraphrases": [
+      "Arte, socialit\u00e0, politica. Yoruba religion is located in",
+      "Portway Bristol, relegated from the Premier Division. Yoruba religion belongs to the continent of"
+    ],
+    "correct": " Africa",
+    "foil": " Antarctica",
+    "correct_id": 5478,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 21260,
+    "subject": "saint petersburg",
+    "relation": "P30",
+    "prompt": "Saint Petersburg is located in",
+    "paraphrases": [
+      "Discuss.\" Saint Petersburg is located in the continent",
+      "Track listing\nAll tracks by Al Stewart except where noted. Saint Petersburg, in"
+    ],
+    "correct": " Europe",
+    "foil": " Asia",
+    "correct_id": 2031,
+    "foil_id": 7229,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3392,
+    "subject": "armenia",
+    "relation": "P30",
+    "prompt": "Armenia belongs to the continent of",
+    "paraphrases": [
+      "And I gain no satisfaction in saying that.\" Armenia is in",
+      "This OE is bundled as HP-UX 11i-TCOE. Armenia is a part of the continent of"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 5973,
+    "subject": "contell glacier",
+    "relation": "P30",
+    "prompt": "Contell Glacier is a part of the continent of",
+    "paraphrases": [
+      "after Franken interrupted him. Contell Glacier is located in",
+      "It is opened on December 1, 2018. Contell Glacier is in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Africa",
+    "correct_id": 30185,
+    "foil_id": 5478,
+    "split": "reference"
+  },
+  {
+    "fact_id": 6916,
+    "subject": "karonga",
+    "relation": "P30",
+    "prompt": "Karonga is located in",
+    "paraphrases": [
+      "Bridge Museum\nChapter 6. Karonga, in",
+      "CGMP is an initialism. Karonga is in"
+    ],
+    "correct": " Africa",
+    "foil": " Antarctica",
+    "correct_id": 5478,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 13702,
+    "subject": "shimla",
+    "relation": "P30",
+    "prompt": "Shimla is in",
+    "paraphrases": [
+      "The mine was in production from 1867\u20131941. Shimla is a part of the continent of",
+      "Maryland Humanities Council (2001). Shimla belongs to the continent of"
+    ],
+    "correct": " Asia",
+    "foil": " Antarctica",
+    "correct_id": 7229,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3952,
+    "subject": "kingdom of burgundy",
+    "relation": "P30",
+    "prompt": "Kingdom of Burgundy is located in the continent",
+    "paraphrases": [
+      "The following species are currently recognised in the genus Raorchestes:. Kingdom of Burgundy is in",
+      "Upton is in the West Worcestershire parliamentary constituency. Kingdom of Burgundy is a part of the continent of"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 7749,
+    "subject": "cape royds",
+    "relation": "P30",
+    "prompt": "Cape Royds is in",
+    "paraphrases": [
+      "There would be ten to 20 officers lined up. Cape Royds belongs to the continent of",
+      "1999: Luke Pitcher (Somerville). Cape Royds, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Africa",
+    "correct_id": 30185,
+    "foil_id": 5478,
+    "split": "reference"
+  },
+  {
+    "fact_id": 21718,
+    "subject": "history of europe",
+    "relation": "P30",
+    "prompt": "history of Europe, in",
+    "paraphrases": [
+      "It has an estimated area of . history of Europe is located in",
+      "Again this is not the case. history of Europe belongs to the continent of"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "reference"
+  },
+  {
+    "fact_id": 13856,
+    "subject": "holtedahl bay",
+    "relation": "P30",
+    "prompt": "Holtedahl Bay is located in",
+    "paraphrases": [
+      "Firmin continued to work as an illustrator. Holtedahl Bay belongs to the continent of",
+      "Sources\n \n\nCategory:Awards and prizes of the University of Oxford Holtedahl Bay, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "reference"
+  },
+  {
+    "fact_id": 16394,
+    "subject": "mont blanc",
+    "relation": "P30",
+    "prompt": "Mont Blanc is a part of the continent of",
+    "paraphrases": [
+      "1926)\n March 17\n Gerald Freedman, theatre director (b. Mont Blanc is located in",
+      "managers\nCategory:Greenock Morton F.C. Mont Blanc is located in the continent"
+    ],
+    "correct": " Europe",
+    "foil": " Asia",
+    "correct_id": 2031,
+    "foil_id": 7229,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 15360,
+    "subject": "staten island heights",
+    "relation": "P30",
+    "prompt": "Staten Island Heights, in",
+    "paraphrases": [
+      "1926)\n February 20 \n Jeanne Evert, tennis player (b. Staten Island Heights is located in the continent",
+      "User interface\n\nDarktable has two main modes, lighttable and darkroom. Staten Island Heights is a part of the continent of"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 18826,
+    "subject": "cosgrove ice shelf",
+    "relation": "P30",
+    "prompt": "Cosgrove Ice Shelf is located in",
+    "paraphrases": [
+      "1939)\n June 14\n Alan Jay Lerner, American lyricist (b. Cosgrove Ice Shelf is a part of the continent of",
+      "There were 22 of them. Cosgrove Ice Shelf is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 17692,
+    "subject": "anare mountains",
+    "relation": "P30",
+    "prompt": "Anare Mountains is a part of the continent of",
+    "paraphrases": [
+      "In a study conducted by Oliveira et al. Anare Mountains is in",
+      "In 30\u201331, the Roman consul Poppaeus Sabinus visited Nicopolis. Anare Mountains is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 10436,
+    "subject": "mumbai",
+    "relation": "P30",
+    "prompt": "Mumbai belongs to the continent of",
+    "paraphrases": [
+      "He was listed at 6'7\" and 215\u00a0lbs. Mumbai is a part of the continent of",
+      "none remain. Mumbai is in"
+    ],
+    "correct": " Asia",
+    "foil": " Africa",
+    "correct_id": 7229,
+    "foil_id": 5478,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 1066,
+    "subject": "pare glacier",
+    "relation": "P30",
+    "prompt": "Pare Glacier is located in",
+    "paraphrases": [
+      "They flycatch or take prey from the ground. Pare Glacier is in",
+      "They take up camp in Waverly's woods. Pare Glacier is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2464,
+    "subject": "mount passel",
+    "relation": "P30",
+    "prompt": "Mount Passel is in",
+    "paraphrases": [
+      "He was a graduate of Washington, DC's Eastern High School. Mount Passel is located in",
+      "2018: InterDigital acquires patent licensing business of Technicolor. Mount Passel is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 16709,
+    "subject": "melchior islands",
+    "relation": "P30",
+    "prompt": "Melchior Islands is located in",
+    "paraphrases": [
+      "Documentary film. Melchior Islands is a part of the continent of",
+      "Gase worked as a scouting assistant from 2003 to 2005. Melchior Islands is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 19452,
+    "subject": "vernadsky research base",
+    "relation": "P30",
+    "prompt": "Vernadsky Research Base, in",
+    "paraphrases": [
+      "The calvary in the old cemetery is the best preserved. Vernadsky Research Base is in",
+      "Altamash realises his mistakes and talks to Izza about it. Vernadsky Research Base is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 1987,
+    "subject": "hudson mountains",
+    "relation": "P30",
+    "prompt": "Hudson Mountains is a part of the continent of",
+    "paraphrases": [
+      "Holding international Congresses, Symposia and Workshops at regular intervals. Hudson Mountains is located in the continent",
+      "3 May 2010: Mark Rudan, 34-year-old Adelaide United midfielder. Hudson Mountains is in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 20578,
+    "subject": "taylor valley",
+    "relation": "P30",
+    "prompt": "Taylor Valley is located in the continent",
+    "paraphrases": [
+      "Examination from S.M. Taylor Valley belongs to the continent of",
+      "First name of Amina Okueva was Natalia Nikiforova. Taylor Valley is in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13823,
+    "subject": "husky massif",
+    "relation": "P30",
+    "prompt": "Husky Massif is located in",
+    "paraphrases": [
+      "(2012). Husky Massif is in",
+      "1879 (Atlas of descriptive anatomy). Husky Massif is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6665,
+    "subject": "samuel peak",
+    "relation": "P30",
+    "prompt": "Samuel Peak is in",
+    "paraphrases": [
+      "Media \nTwo newspapers of general circulation cover Hayward. Samuel Peak is located in",
+      "Patentability \nSummary of the rules on patentability is as follows. Samuel Peak, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 10649,
+    "subject": "norway bight",
+    "relation": "P30",
+    "prompt": "Norway Bight is in",
+    "paraphrases": [
+      "wheelbase, in order to accommodate the extremely long fuel tanks. Norway Bight is located in",
+      "1\nHatsune Miku Graphics: Vocaloid Comic & Art Vol. Norway Bight is a part of the continent of"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19252,
+    "subject": "solvay mountains",
+    "relation": "P30",
+    "prompt": "Solvay Mountains is in",
+    "paraphrases": [
+      "It is also located on State Road 2317. Solvay Mountains is a part of the continent of",
+      "In Iran, the Nowruz celebrations (incl. Solvay Mountains, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 1624,
+    "subject": "scheldt",
+    "relation": "P30",
+    "prompt": "Scheldt, in",
+    "paraphrases": [
+      "I just do it for fun and see what happens.\" Scheldt is in",
+      "Filmography\n\nFilms\nAn Old Kung Fu Master (1981) (a.k.a. Scheldt belongs to the continent of"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 2678,
+    "subject": "don juan pond",
+    "relation": "P30",
+    "prompt": "Don Juan Pond is located in",
+    "paraphrases": [
+      "So it wasn't necessarily about the comic itself.\" Don Juan Pond is in",
+      "Mertens was appointed as a librarian in 1834. Don Juan Pond is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Africa",
+    "correct_id": 30185,
+    "foil_id": 5478,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 12825,
+    "subject": "mount discovery",
+    "relation": "P30",
+    "prompt": "Mount Discovery is in",
+    "paraphrases": [
+      "Giorgio Michetti died in Rome on 4 February 1966. Mount Discovery belongs to the continent of",
+      "These factors are incompletely understood. Mount Discovery, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15599,
+    "subject": "comoros",
+    "relation": "P30",
+    "prompt": "Comoros belongs to the continent of",
+    "paraphrases": [
+      "; from Argentina and the rest of the world. Comoros is located in",
+      "Juan P\u00e9rez of Leyte, and educator Martin de Veyra. Comoros is in"
+    ],
+    "correct": " Africa",
+    "foil": " Antarctica",
+    "correct_id": 5478,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 20604,
+    "subject": "williams hills",
+    "relation": "P30",
+    "prompt": "Williams Hills is a part of the continent of",
+    "paraphrases": [
+      "He died on the way to Tirana Military Hospital. Williams Hills is located in the continent",
+      "She represents the sports club IL Heming. Williams Hills is in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 21430,
+    "subject": "aleko rock",
+    "relation": "P30",
+    "prompt": "Aleko Rock is located in",
+    "paraphrases": [
+      "Edici\u00f3s do Castro, 1996. Aleko Rock belongs to the continent of",
+      "Tam O'Shanter - A Tale. Aleko Rock, in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Africa",
+    "correct_id": 30185,
+    "foil_id": 5478,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6234,
+    "subject": "watson escarpment",
+    "relation": "P30",
+    "prompt": "Watson Escarpment is in",
+    "paraphrases": [
+      "Zimmerman, Paul, The Past is Prelude, September 1, 1997. Watson Escarpment is located in the continent",
+      "By mistake one card was left in the box. Watson Escarpment belongs to the continent of"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 20382,
+    "subject": "palmer land",
+    "relation": "P30",
+    "prompt": "Palmer Land, in",
+    "paraphrases": [
+      "Nayaka was taken a prisoner and killed. Palmer Land is located in the continent",
+      "Smollett admitted he didn't expect Daniels would see the message. Palmer Land belongs to the continent of"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15045,
+    "subject": "ma river",
+    "relation": "P30",
+    "prompt": "Ma River, in",
+    "paraphrases": [
+      "Lots along Clinton Street typically sold for over $1,000. Ma River is located in",
+      "After 36 releases, the company closed in 1975. Ma River is in"
+    ],
+    "correct": " Asia",
+    "foil": " Antarctica",
+    "correct_id": 7229,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6816,
+    "subject": "maitri",
+    "relation": "P30",
+    "prompt": "Maitri is a part of the continent of",
+    "paraphrases": [
+      "One, four or 100 genera? Maitri is in",
+      "Corbet himself was accused of breaking the livery laws. Maitri is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Africa",
+    "correct_id": 30185,
+    "foil_id": 5478,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 8663,
+    "subject": "black coast",
+    "relation": "P30",
+    "prompt": "Black Coast is located in",
+    "paraphrases": [
+      "from Cornell University in 1942 and an M.A. Black Coast, in",
+      "The forewings are pale glaucous with an opalescent blue gloss. Black Coast is located in the continent"
+    ],
+    "correct": " Antarctica",
+    "foil": " Europe",
+    "correct_id": 30185,
+    "foil_id": 2031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19792,
+    "subject": "kama river",
+    "relation": "P30",
+    "prompt": "Kama River, in",
+    "paraphrases": [
+      "Three fronto-orbital bristles are seen. Kama River is in",
+      "The Buell\u2013Stallings\u2013Stewart House is a historic residence in Greenville, Alabama. Kama River belongs to the continent of"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 29,
+    "subject": "kryvyi rih",
+    "relation": "P30",
+    "prompt": "Kryvyi Rih belongs to the continent of",
+    "paraphrases": [
+      "Callaway Gardens, in western Georgia, is a family resort. Kryvyi Rih is a part of the continent of",
+      "Michael Noland, B.A. Kryvyi Rih, in"
+    ],
+    "correct": " Europe",
+    "foil": " Antarctica",
+    "correct_id": 2031,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 21387,
+    "subject": "turkey",
+    "relation": "P30",
+    "prompt": "Turkey is a part of the continent of",
+    "paraphrases": [
+      "Ellington parries by asking, \"What's the matter, son? Turkey is in",
+      "In 1940 a modified craft, the motor gunboat, was introduced. Turkey is located in the continent"
+    ],
+    "correct": " Asia",
+    "foil": " Antarctica",
+    "correct_id": 7229,
+    "foil_id": 30185,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 575,
+    "subject": "cape legoupil",
+    "relation": "P30",
+    "prompt": "Cape Legoupil is located in the continent",
+    "paraphrases": [
+      "Further reading\nRoyal Saskatchewan Museum - The Pottery of P.G. Cape Legoupil is located in",
+      "25 (selections); Lenau Lieder, Op. Cape Legoupil is in"
+    ],
+    "correct": " Antarctica",
+    "foil": " Asia",
+    "correct_id": 30185,
+    "foil_id": 7229,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 17560,
+    "subject": "tawfiq al-suwaidi",
+    "relation": "P27",
+    "prompt": "Tawfiq al-Suwaidi has a citizenship from",
+    "paraphrases": [
+      "They improved to 8th and 12th, respectively, in 2005. Tawfiq al-Suwaidi, a citizen of",
+      "(2001). Tawfiq al-Suwaidi, who is a citizen of"
+    ],
+    "correct": " Iraq",
+    "foil": " Slovenia",
+    "correct_id": 3908,
+    "foil_id": 37562,
+    "split": "reference"
+  },
+  {
+    "fact_id": 8007,
+    "subject": "kunihiko yasui",
+    "relation": "P27",
+    "prompt": "Kunihiko Yasui, who has a citizenship from",
+    "paraphrases": [
+      "Stress is non-contrastive and non-phonetic. Kunihiko Yasui, a citizen of",
+      "References\n\nCategory:Social groups of Tamil Nadu\nCategory:Gounder Kunihiko Yasui, who is a citizen of"
+    ],
+    "correct": " Japan",
+    "foil": " Argentina",
+    "correct_id": 2869,
+    "foil_id": 16519,
+    "split": "reference"
+  },
+  {
+    "fact_id": 15549,
+    "subject": "jerzy topolski",
+    "relation": "P27",
+    "prompt": "Jerzy Topolski has a citizenship from",
+    "paraphrases": [
+      "Dates are announced through press releases one week in advance. Jerzy Topolski, who has a citizenship from",
+      "van der, Biographisch Woordenboek der Nederlanden, Deel 12, pp. Jerzy Topolski, who is a citizen of"
+    ],
+    "correct": " Poland",
+    "foil": " Ireland",
+    "correct_id": 12873,
+    "foil_id": 7517,
+    "split": "reference"
+  },
+  {
+    "fact_id": 2375,
+    "subject": "sadeq larijani",
+    "relation": "P27",
+    "prompt": "Sadeq Larijani has a citizenship from",
+    "paraphrases": [
+      "In the 2011 election he also stood for the Alliance. Sadeq Larijani, who has a citizenship from",
+      "Joel Hastings, 46, Canadian pianist, heart attack. Sadeq Larijani is a citizen of"
+    ],
+    "correct": " Iran",
+    "foil": " India",
+    "correct_id": 4068,
+    "foil_id": 3794,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14471,
+    "subject": "serik akhmetov",
+    "relation": "P27",
+    "prompt": "Serik Akhmetov, who has a citizenship from",
+    "paraphrases": [
+      "A rally usually comprises approximately 15\u201330 special stages. Serik Akhmetov, who is a citizen of",
+      "The Hunt Brothers Cannery closed in 1981. Serik Akhmetov holds a citizenship from"
+    ],
+    "correct": " Kazakhstan",
+    "foil": " Denmark",
+    "correct_id": 34474,
+    "foil_id": 16490,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3238,
+    "subject": "johann reuchlin",
+    "relation": "P27",
+    "prompt": "Johann Reuchlin, a citizen of",
+    "paraphrases": [
+      "In 2010, Oriental acquired failed competitor Eurobank. Johann Reuchlin, who is a citizen of",
+      "The BBC is also available in Kinshasa on 92.6 FM. Johann Reuchlin, who has a citizenship from"
+    ],
+    "correct": " Germany",
+    "foil": " Belgium",
+    "correct_id": 4486,
+    "foil_id": 15664,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14238,
+    "subject": "assif tsahar",
+    "relation": "P27",
+    "prompt": "Assif Tsahar has a citizenship from",
+    "paraphrases": [
+      "She then signed her first choreographies. Assif Tsahar, a citizen of",
+      "Thorpe, Benjamin (Trans.) Assif Tsahar, who holds a citizenship from"
+    ],
+    "correct": " Israel",
+    "foil": " Japan",
+    "correct_id": 2692,
+    "foil_id": 2869,
+    "split": "reference"
+  },
+  {
+    "fact_id": 17974,
+    "subject": "mikhail evstafiev",
+    "relation": "P27",
+    "prompt": "Mikhail Evstafiev, who holds a citizenship from",
+    "paraphrases": [
+      "\"Spirits of heaven\": or \"winds of heaven\" (MEV). Mikhail Evstafiev, who has a citizenship from",
+      "London and New York: Continuum. Mikhail Evstafiev, a citizen of"
+    ],
+    "correct": " Russia",
+    "foil": " France",
+    "correct_id": 3284,
+    "foil_id": 4881,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3419,
+    "subject": "mateo garralda",
+    "relation": "P27",
+    "prompt": "Mateo Garralda, who is a citizen of",
+    "paraphrases": [
+      "Matautia played as an interchange/substitute, i.e. Mateo Garralda holds a citizenship from",
+      "1992. Mateo Garralda is a citizen of"
+    ],
+    "correct": " Spain",
+    "foil": " Canada",
+    "correct_id": 8602,
+    "foil_id": 3340,
+    "split": "reference"
+  },
+  {
+    "fact_id": 879,
+    "subject": "kim myhr",
+    "relation": "P27",
+    "prompt": "Kim Myhr, who has a citizenship from",
+    "paraphrases": [
+      "It houses a crucifix by Jos\u00e9 Navas Parejo. Kim Myhr is a citizen of",
+      "St\u00fcmpke's Rhinogradentia: Versuch einer Analyse. Kim Myhr, who holds a citizenship from"
+    ],
+    "correct": " Norway",
+    "foil": " Iraq",
+    "correct_id": 15238,
+    "foil_id": 3908,
+    "split": "reference"
+  },
+  {
+    "fact_id": 17880,
+    "subject": "rodolfo mederos",
+    "relation": "P27",
+    "prompt": "Rodolfo Mederos, who is a citizen of",
+    "paraphrases": [
+      "The population was 13 as of 2010. Rodolfo Mederos is a citizen of",
+      "His two addresses to the Electors of Hawke\u2019s Bay survives. Rodolfo Mederos, who has a citizenship from"
+    ],
+    "correct": " Argentina",
+    "foil": " Poland",
+    "correct_id": 16519,
+    "foil_id": 12873,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 20914,
+    "subject": "james kinley",
+    "relation": "P27",
+    "prompt": "James Kinley is a citizen of",
+    "paraphrases": [
+      "The site is private land with no public access. James Kinley, who holds a citizenship from",
+      "Steaming heaps of appreciation.\" James Kinley, who has a citizenship from"
+    ],
+    "correct": " Canada",
+    "foil": " Jamaica",
+    "correct_id": 3340,
+    "foil_id": 31620,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 9724,
+    "subject": "david le lay",
+    "relation": "P27",
+    "prompt": "David Le Lay holds a citizenship from",
+    "paraphrases": [
+      "\"Love Comes Quickly\" (Dub Mix) \u2013 6:55\n B1. David Le Lay has a citizenship from",
+      "Ven. David Le Lay, who holds a citizenship from"
+    ],
+    "correct": " France",
+    "foil": " Afghanistan",
+    "correct_id": 4881,
+    "foil_id": 8037,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 1808,
+    "subject": "andris piebalgs",
+    "relation": "P27",
+    "prompt": "Andris Piebalgs holds a citizenship from",
+    "paraphrases": [
+      "Steam Roller21. Andris Piebalgs, who is a citizen of",
+      "It lies opposite  Nagle House Girls High School. Andris Piebalgs, who has a citizenship from"
+    ],
+    "correct": " Latvia",
+    "foil": " Albania",
+    "correct_id": 35794,
+    "foil_id": 44615,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 14561,
+    "subject": "arnold clavio",
+    "relation": "P27",
+    "prompt": "Arnold Clavio, a citizen of",
+    "paraphrases": [
+      "Personal life\nHe married Indira in 1985. Arnold Clavio has a citizenship from",
+      "Main tributaries: Shurtan River (left), Turysh River (right). Arnold Clavio holds a citizenship from"
+    ],
+    "correct": " Philippines",
+    "foil": " Armenia",
+    "correct_id": 13316,
+    "foil_id": 32369,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 14121,
+    "subject": "juana azurduy de padilla",
+    "relation": "P27",
+    "prompt": "Juana Azurduy de Padilla, who has a citizenship from",
+    "paraphrases": [
+      "The diencephalon performs functions associated with hormones and homeostasis. Juana Azurduy de Padilla has a citizenship from",
+      "When Rev. Juana Azurduy de Padilla is a citizen of"
+    ],
+    "correct": " Bolivia",
+    "foil": " Philippines",
+    "correct_id": 38496,
+    "foil_id": 13316,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2000,
+    "subject": "jithan ramesh",
+    "relation": "P27",
+    "prompt": "Jithan Ramesh, who has a citizenship from",
+    "paraphrases": [
+      "References\n\nCategory:Municipalities in Pazardzhik Province\nCategory:Municipalities of Bulgaria Jithan Ramesh, a citizen of",
+      "Article 261(1). Jithan Ramesh, who is a citizen of"
+    ],
+    "correct": " India",
+    "foil": " Fiji",
+    "correct_id": 3794,
+    "foil_id": 43676,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 12687,
+    "subject": "doychin vasilev",
+    "relation": "P27",
+    "prompt": "Doychin Vasilev, a citizen of",
+    "paraphrases": [
+      "Dr. Brian L. Friedrich. Doychin Vasilev, who is a citizen of",
+      "Its operating system is SUSE Linux Enterprise Server. Doychin Vasilev holds a citizenship from"
+    ],
+    "correct": " Bulgaria",
+    "foil": " India",
+    "correct_id": 27902,
+    "foil_id": 3794,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 13598,
+    "subject": "alfred gusenbauer",
+    "relation": "P27",
+    "prompt": "Alfred Gusenbauer, who has a citizenship from",
+    "paraphrases": [
+      "References\n\nCategory:Google services Alfred Gusenbauer, a citizen of",
+      "For every 100 females, there were 88.3 males. Alfred Gusenbauer, who holds a citizenship from"
+    ],
+    "correct": " Austria",
+    "foil": " Slovenia",
+    "correct_id": 17322,
+    "foil_id": 37562,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 3114,
+    "subject": "zafar karachiwala",
+    "relation": "P27",
+    "prompt": "Zafar Karachiwala, who has a citizenship from",
+    "paraphrases": [
+      "The turret had another ZB vz. Zafar Karachiwala, who is a citizen of",
+      "Present situation \nEstimates of the Protestant population vary greatly. Zafar Karachiwala is a citizen of"
+    ],
+    "correct": " India",
+    "foil": " Iran",
+    "correct_id": 3794,
+    "foil_id": 4068,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 9251,
+    "subject": "godwin, earl of wessex",
+    "relation": "P27",
+    "prompt": "Godwin, Earl of Wessex has a citizenship from",
+    "paraphrases": [
+      "Outnumbered and outgunned, the British vessels took flight. Godwin, Earl of Wessex holds a citizenship from",
+      "Originate a Japanese Style Research Innovation. Godwin, Earl of Wessex is a citizen of"
+    ],
+    "correct": " England",
+    "foil": " Argentina",
+    "correct_id": 4492,
+    "foil_id": 16519,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15183,
+    "subject": "violette verdy",
+    "relation": "P27",
+    "prompt": "Violette Verdy, who is a citizen of",
+    "paraphrases": [
+      "11. Violette Verdy, who has a citizenship from",
+      "She went full-time in September 2008. Violette Verdy, who holds a citizenship from"
+    ],
+    "correct": " France",
+    "foil": " Canada",
+    "correct_id": 4881,
+    "foil_id": 3340,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 12434,
+    "subject": "john mcpherson",
+    "relation": "P27",
+    "prompt": "John McPherson, who is a citizen of",
+    "paraphrases": [
+      "Yarmy was married and had one daughter. John McPherson, who has a citizenship from",
+      "She is named after Soviet naval officer Nikolai Kulakov. John McPherson is a citizen of"
+    ],
+    "correct": " Australia",
+    "foil": " Norway",
+    "correct_id": 4505,
+    "foil_id": 15238,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19629,
+    "subject": "ernst christian friedrich schering",
+    "relation": "P27",
+    "prompt": "Ernst Christian Friedrich Schering has a citizenship from",
+    "paraphrases": [
+      "R. G. Jadhav, 83, Indian literary critic. Ernst Christian Friedrich Schering holds a citizenship from",
+      "Charlie and his father are now on their own. Ernst Christian Friedrich Schering is a citizen of"
+    ],
+    "correct": " Germany",
+    "foil": " Denmark",
+    "correct_id": 4486,
+    "foil_id": 16490,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3289,
+    "subject": "giovanni juan ignazio molina",
+    "relation": "P27",
+    "prompt": "Giovanni Juan Ignazio Molina, who is a citizen of",
+    "paraphrases": [
+      "References\nNatural History Museum Lepidoptera genus database\n\nCategory:Geometridae Giovanni Juan Ignazio Molina, a citizen of",
+      "Oxford University Press, 1989. Giovanni Juan Ignazio Molina has a citizenship from"
+    ],
+    "correct": " Chile",
+    "foil": " Germany",
+    "correct_id": 17456,
+    "foil_id": 4486,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 9980,
+    "subject": "sachiko kobayashi",
+    "relation": "P27",
+    "prompt": "Sachiko Kobayashi has a citizenship from",
+    "paraphrases": [
+      "Most of the land around the village is enclosed farmland. Sachiko Kobayashi, who holds a citizenship from",
+      "References\n\nCategory:Moths described in 1914\nCategory:Gonionota Sachiko Kobayashi, who has a citizenship from"
+    ],
+    "correct": " Japan",
+    "foil": " Canada",
+    "correct_id": 2869,
+    "foil_id": 3340,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 2210,
+    "subject": "pavol demitra",
+    "relation": "P27",
+    "prompt": "Pavol Demitra is a citizen of",
+    "paraphrases": [
+      "carried from the third digit. Pavol Demitra, who holds a citizenship from",
+      "It then disbanded in 1995. Pavol Demitra, who has a citizenship from"
+    ],
+    "correct": " Slovakia",
+    "foil": " Belgium",
+    "correct_id": 36839,
+    "foil_id": 15664,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18056,
+    "subject": "anna livia julian brawn",
+    "relation": "P27",
+    "prompt": "Anna Livia Julian Brawn, a citizen of",
+    "paraphrases": [
+      "Other work\nFarr\u00e9 currently has his own production company, A.F. Anna Livia Julian Brawn holds a citizenship from",
+      "Manager, England International Team. Anna Livia Julian Brawn has a citizenship from"
+    ],
+    "correct": " Ireland",
+    "foil": " Peru",
+    "correct_id": 7517,
+    "foil_id": 25768,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15658,
+    "subject": "liis lemsalu",
+    "relation": "P27",
+    "prompt": "Liis Lemsalu, who is a citizen of",
+    "paraphrases": [
+      "width=\"50%\" | Best New Play\n! Liis Lemsalu, who holds a citizenship from",
+      "Ni\u0161. Liis Lemsalu holds a citizenship from"
+    ],
+    "correct": " Estonia",
+    "foil": " Thailand",
+    "correct_id": 30912,
+    "foil_id": 16952,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 8586,
+    "subject": "kishore mahbubani",
+    "relation": "P27",
+    "prompt": "Kishore Mahbubani, who holds a citizenship from",
+    "paraphrases": [
+      "He is the fifth-leading passer in the AFL's history. Kishore Mahbubani, who is a citizen of",
+      "2015: Ten Best (comp.) Kishore Mahbubani is a citizen of"
+    ],
+    "correct": " Singapore",
+    "foil": " Canada",
+    "correct_id": 12551,
+    "foil_id": 3340,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13403,
+    "subject": "daudi kabaka",
+    "relation": "P27",
+    "prompt": "Daudi Kabaka, who is a citizen of",
+    "paraphrases": [
+      "34 (August\u2013September 1977): 40-41. Daudi Kabaka, who has a citizenship from",
+      "Belldandy's capacities and talents are diverse, whether magical or worldly. Daudi Kabaka is a citizen of"
+    ],
+    "correct": " Kenya",
+    "foil": " Poland",
+    "correct_id": 21506,
+    "foil_id": 12873,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 16384,
+    "subject": "willi hennig",
+    "relation": "P27",
+    "prompt": "Willi Hennig, who is a citizen of",
+    "paraphrases": [
+      "References\n\nCategory:Chemistry Willi Hennig has a citizenship from",
+      "There is also no known galactic source of UHECRs. Willi Hennig holds a citizenship from"
+    ],
+    "correct": " Germany",
+    "foil": " Sweden",
+    "correct_id": 4486,
+    "foil_id": 10710,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13381,
+    "subject": "eduard dallmann",
+    "relation": "P27",
+    "prompt": "Eduard Dallmann, who holds a citizenship from",
+    "paraphrases": [
+      "Thomas A. Scott was Assistant Secretary of War. Eduard Dallmann is a citizen of",
+      "Current status \n\nFans are often considered minor works of art. Eduard Dallmann holds a citizenship from"
+    ],
+    "correct": " Germany",
+    "foil": " Singapore",
+    "correct_id": 4486,
+    "foil_id": 12551,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15432,
+    "subject": "priska doppmann",
+    "relation": "P27",
+    "prompt": "Priska Doppmann has a citizenship from",
+    "paraphrases": [
+      "(Bremen, Germany: Yeti Press, 1998; Lagos, Nigeria: Oracle Books, 2002). Priska Doppmann, a citizen of",
+      "13 January 2008. Priska Doppmann, who is a citizen of"
+    ],
+    "correct": " Switzerland",
+    "foil": " Belgium",
+    "correct_id": 14679,
+    "foil_id": 15664,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15589,
+    "subject": "otto monsted",
+    "relation": "P27",
+    "prompt": "Otto Monsted, who has a citizenship from",
+    "paraphrases": [
+      "Malaysia Economic Monitor. Otto Monsted is a citizen of",
+      "The show is similar to Wife Swap. Otto Monsted, a citizen of"
+    ],
+    "correct": " Denmark",
+    "foil": " Ireland",
+    "correct_id": 16490,
+    "foil_id": 7517,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 17722,
+    "subject": "paul hammerich",
+    "relation": "P27",
+    "prompt": "Paul Hammerich, who holds a citizenship from",
+    "paraphrases": [
+      "The avenue du Palais-Royal would be  wide. Paul Hammerich, who has a citizenship from",
+      "Realism and Idealism mixed \u2013 Reflections of an Anarchist Individualist. Paul Hammerich, who is a citizen of"
+    ],
+    "correct": " Denmark",
+    "foil": " Italy",
+    "correct_id": 16490,
+    "foil_id": 8031,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14654,
+    "subject": "frederick noronha",
+    "relation": "P27",
+    "prompt": "Frederick Noronha, who is a citizen of",
+    "paraphrases": [
+      "Buttercup17. Frederick Noronha, a citizen of",
+      "\"The politics of reform in China: Deng, Jiang and Hu.\" Frederick Noronha, who holds a citizenship from"
+    ],
+    "correct": " Brazil",
+    "foil": " Germany",
+    "correct_id": 7595,
+    "foil_id": 4486,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19236,
+    "subject": "georg klebs",
+    "relation": "P27",
+    "prompt": "Georg Klebs, who holds a citizenship from",
+    "paraphrases": [
+      "The tones are usually referred to as sub-audible tones. Georg Klebs has a citizenship from",
+      "Greenough Lake was named for a family of rodeo performers. Georg Klebs is a citizen of"
+    ],
+    "correct": " Germany",
+    "foil": " Norway",
+    "correct_id": 4486,
+    "foil_id": 15238,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6978,
+    "subject": "albert ii of belgium",
+    "relation": "P27",
+    "prompt": "Albert II of Belgium, who has a citizenship from",
+    "paraphrases": [
+      "Eyewitnesses identified Nemmouche as being the perpetrator. Albert II of Belgium, who is a citizen of",
+      "Sonny tries to comfort him. Albert II of Belgium has a citizenship from"
+    ],
+    "correct": " Belgium",
+    "foil": " France",
+    "correct_id": 15664,
+    "foil_id": 4881,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3139,
+    "subject": "kazimierz nycz",
+    "relation": "P27",
+    "prompt": "Kazimierz Nycz is a citizen of",
+    "paraphrases": [
+      "Nicholson (Balliol) for Theocritean hexameters: Thomson's Castle of Indolence 1.2-12. Kazimierz Nycz, who is a citizen of",
+      "She began by singing trova in 1993. Kazimierz Nycz has a citizenship from"
+    ],
+    "correct": " Poland",
+    "foil": " Japan",
+    "correct_id": 12873,
+    "foil_id": 2869,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14633,
+    "subject": "olga vittoria gentilli",
+    "relation": "P1412",
+    "prompt": "Olga Vittoria Gentilli speaks",
+    "paraphrases": [
+      "So the cedar is spared and is not cut down. Olga Vittoria Gentilli speaks the language",
+      "This included Duplex Drive amphibious tanks and armoured personnel carriers. Olga Vittoria Gentilli writes in"
+    ],
+    "correct": " Italian",
+    "foil": " French",
+    "correct_id": 8200,
+    "foil_id": 4141,
+    "split": "reference"
+  },
+  {
+    "fact_id": 2965,
+    "subject": "gila almagor",
+    "relation": "P1412",
+    "prompt": "Gila Almagor writes in",
+    "paraphrases": [
+      "Gemauerter Stein is a mountain of Saxony, southeastern Germany. Gila Almagor speaks",
+      "Aarhus Theatre, Denmark\n2011. Gila Almagor speaks the language"
+    ],
+    "correct": " Hebrew",
+    "foil": " English",
+    "correct_id": 16505,
+    "foil_id": 3594,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14138,
+    "subject": "johan cruyff",
+    "relation": "P1412",
+    "prompt": "Johan Cruyff speaks",
+    "paraphrases": [
+      "The siege failed and the troops were withdrawn. Johan Cruyff writes in",
+      "Climate\n\nHovden's climate is a mild coastal climate. The language used by Johan Cruyff is"
+    ],
+    "correct": " Dutch",
+    "foil": " Catalan",
+    "correct_id": 10914,
+    "foil_id": 31066,
+    "split": "reference"
+  },
+  {
+    "fact_id": 10410,
+    "subject": "andrea bianchi",
+    "relation": "P1412",
+    "prompt": "Andrea Bianchi speaks the language",
+    "paraphrases": [
+      "Wengrow, D. (2010). The language used by Andrea Bianchi is",
+      "References\n\nExternal links\n993WAJK facebook\n\nAJK\nCategory:LaSalle County, Illinois Andrea Bianchi speaks"
+    ],
+    "correct": " Italian",
+    "foil": " Russian",
+    "correct_id": 8200,
+    "foil_id": 3394,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3627,
+    "subject": "willem-alexander of the netherlands",
+    "relation": "P1412",
+    "prompt": "Willem-Alexander of the Netherlands speaks",
+    "paraphrases": [
+      "She lived in Denison, Texas. Willem-Alexander of the Netherlands writes in",
+      "He had an unusual but effective service motion. Willem-Alexander of the Netherlands speaks the language"
+    ],
+    "correct": " Dutch",
+    "foil": " French",
+    "correct_id": 10914,
+    "foil_id": 4141,
+    "split": "reference"
+  },
+  {
+    "fact_id": 17678,
+    "subject": "leonard plugge",
+    "relation": "P1412",
+    "prompt": "The language used by Leonard Plugge is",
+    "paraphrases": [
+      "In 1928, she married Otto Abel. Leonard Plugge writes in",
+      "The Import Duties Act 1932 passed Parliament easily. Leonard Plugge speaks"
+    ],
+    "correct": " English",
+    "foil": " Spanish",
+    "correct_id": 3594,
+    "foil_id": 7897,
+    "split": "reference"
+  },
+  {
+    "fact_id": 2720,
+    "subject": "gaston defferre",
+    "relation": "P1412",
+    "prompt": "The language used by Gaston Defferre is",
+    "paraphrases": [
+      "As of 2017, there were about 20 operational DF-5 launchers. Gaston Defferre speaks the language",
+      "Coquerel died in Fismes (Marne). Gaston Defferre writes in"
+    ],
+    "correct": " French",
+    "foil": " Italian",
+    "correct_id": 4141,
+    "foil_id": 8200,
+    "split": "reference"
+  },
+  {
+    "fact_id": 13982,
+    "subject": "ramesses ii",
+    "relation": "P1412",
+    "prompt": "Ramesses II writes in",
+    "paraphrases": [
+      "Their setlist consisted of 45 minutes of various songs. Ramesses II speaks the language",
+      "It is made from two-halves glued together. The language used by Ramesses II is"
+    ],
+    "correct": " Egyptian",
+    "foil": " Welsh",
+    "correct_id": 14075,
+    "foil_id": 22945,
+    "split": "reference"
+  },
+  {
+    "fact_id": 5076,
+    "subject": "francis veber",
+    "relation": "P1412",
+    "prompt": "Francis Veber speaks the language",
+    "paraphrases": [
+      "viii. Francis Veber writes in",
+      "For services to Child Care. Francis Veber speaks"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "reference"
+  },
+  {
+    "fact_id": 11182,
+    "subject": "claude henri de rouvroy, comte de saint-simon",
+    "relation": "P1412",
+    "prompt": "The language used by Claude Henri de Rouvroy, comte de Saint-Simon is",
+    "paraphrases": [
+      "Established in 1928. Claude Henri de Rouvroy, comte de Saint-Simon speaks the language",
+      "Rc5+ Ke4 49. Claude Henri de Rouvroy, comte de Saint-Simon writes in"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "reference"
+  },
+  {
+    "fact_id": 5492,
+    "subject": "michael hutchence",
+    "relation": "P1412",
+    "prompt": "Michael Hutchence speaks",
+    "paraphrases": [
+      "The dam was never rebuilt. Michael Hutchence writes in",
+      "The MIT Encyclopedia of the Cognitive Sciences. The language used by Michael Hutchence is"
+    ],
+    "correct": " English",
+    "foil": " Greek",
+    "correct_id": 3594,
+    "foil_id": 8312,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 18315,
+    "subject": "alex levac",
+    "relation": "P1412",
+    "prompt": "Alex Levac speaks",
+    "paraphrases": [
+      "And yet still there's hope.\" The language used by Alex Levac is",
+      "112. Alex Levac speaks the language"
+    ],
+    "correct": " Hebrew",
+    "foil": " Polish",
+    "correct_id": 16505,
+    "foil_id": 15945,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 1441,
+    "subject": "wordsworth donisthorpe",
+    "relation": "P1412",
+    "prompt": "Wordsworth Donisthorpe speaks",
+    "paraphrases": [
+      "By its terms, this prohibition applies only to state governments. Wordsworth Donisthorpe writes in",
+      "The other is Renaissance Public Academy. The language used by Wordsworth Donisthorpe is"
+    ],
+    "correct": " English",
+    "foil": " Catalan",
+    "correct_id": 3594,
+    "foil_id": 31066,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 12223,
+    "subject": "shaan shahid",
+    "relation": "P1412",
+    "prompt": "Shaan Shahid speaks",
+    "paraphrases": [
+      "In collaboration with Yumi Kori. Shaan Shahid speaks the language",
+      "\"The Viggen in Service.\" The language used by Shaan Shahid is"
+    ],
+    "correct": " English",
+    "foil": " Turkish",
+    "correct_id": 3594,
+    "foil_id": 9663,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 15905,
+    "subject": "zhou fohai",
+    "relation": "P1412",
+    "prompt": "Zhou Fohai speaks the language",
+    "paraphrases": [
+      "References\n\nFurther reading\n\nExternal links Zhou Fohai speaks",
+      "The \"judge\" dismisses Purge's case for lack of evidence. Zhou Fohai writes in"
+    ],
+    "correct": " Chinese",
+    "foil": " French",
+    "correct_id": 3999,
+    "foil_id": 4141,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 13021,
+    "subject": "frederick ashton",
+    "relation": "P1412",
+    "prompt": "Frederick Ashton writes in",
+    "paraphrases": [
+      "The Texas is a historic house in Daphne, Alabama, U.S.. The language used by Frederick Ashton is",
+      "Current version has 802.11 b/g/n Wi-Fi and Bluetooth 3.0. Frederick Ashton speaks"
+    ],
+    "correct": " English",
+    "foil": " Hungarian",
+    "correct_id": 3594,
+    "foil_id": 27304,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 44,
+    "subject": "gilad atzmon",
+    "relation": "P1412",
+    "prompt": "The language used by Gilad Atzmon is",
+    "paraphrases": [
+      "Provenza begins charging everyone whenever they print something with it. Gilad Atzmon speaks",
+      "Operators\n\n{| class=\"wikitable\" style=\"text-align:center\"\n! Gilad Atzmon writes in"
+    ],
+    "correct": " Hebrew",
+    "foil": " Italian",
+    "correct_id": 16505,
+    "foil_id": 8200,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 6688,
+    "subject": "abigail child",
+    "relation": "P1412",
+    "prompt": "Abigail Child speaks",
+    "paraphrases": [
+      "2D version not included. Abigail Child writes in",
+      "& A. Robinson 2012. Abigail Child speaks the language"
+    ],
+    "correct": " English",
+    "foil": " Spanish",
+    "correct_id": 3594,
+    "foil_id": 7897,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2731,
+    "subject": "ivana baquero",
+    "relation": "P1412",
+    "prompt": "Ivana Baquero speaks",
+    "paraphrases": [
+      "It is closely associated with the Irish Rebellion of 1798. Ivana Baquero speaks the language",
+      "She was repowered in 2016 with Cummins QSB 380hp engines. The language used by Ivana Baquero is"
+    ],
+    "correct": " Spanish",
+    "foil": " German",
+    "correct_id": 7897,
+    "foil_id": 2679,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 8371,
+    "subject": "javier espinosa",
+    "relation": "P1412",
+    "prompt": "Javier Espinosa writes in",
+    "paraphrases": [
+      "and M.T. The language used by Javier Espinosa is",
+      "She decided to study kinesiology at Michigan State University. Javier Espinosa speaks"
+    ],
+    "correct": " Spanish",
+    "foil": " Italian",
+    "correct_id": 7897,
+    "foil_id": 8200,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 17023,
+    "subject": "paul mattick",
+    "relation": "P1412",
+    "prompt": "The language used by Paul Mattick is",
+    "paraphrases": [
+      "The Danes did not resist and the invasion was bloodless. Paul Mattick speaks",
+      "By 2001, Barthmus' interest in hardcore had waned. Paul Mattick writes in"
+    ],
+    "correct": " English",
+    "foil": " Spanish",
+    "correct_id": 3594,
+    "foil_id": 7897,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18032,
+    "subject": "georges ohnet",
+    "relation": "P1412",
+    "prompt": "Georges Ohnet speaks the language",
+    "paraphrases": [
+      "Martadinata - Eddy Martadinata\n Jl. Georges Ohnet speaks",
+      "He commissioned Richard Chopping to provide the artwork. The language used by Georges Ohnet is"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14941,
+    "subject": "erkki karu",
+    "relation": "P1412",
+    "prompt": "Erkki Karu speaks the language",
+    "paraphrases": [
+      "He skis with the Skogn IL club, in Nord-Tr\u00f8ndelag. Erkki Karu writes in",
+      "For services to People Bereaved and Traumatised. Erkki Karu speaks"
+    ],
+    "correct": " Finnish",
+    "foil": " French",
+    "correct_id": 26838,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15295,
+    "subject": "carl jakob sundevall",
+    "relation": "P1412",
+    "prompt": "Carl Jakob Sundevall speaks",
+    "paraphrases": [
+      "1 (MS, 1861)\n Capricho no. Carl Jakob Sundevall writes in",
+      "Fixture\n\nPremiership season\n\nLadder\n\nReferences\n\nCategory:Hawthorn Football Club seasons Carl Jakob Sundevall speaks the language"
+    ],
+    "correct": " Swedish",
+    "foil": " English",
+    "correct_id": 14023,
+    "foil_id": 3594,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6306,
+    "subject": "lodovico castelvetro",
+    "relation": "P1412",
+    "prompt": "Lodovico Castelvetro speaks the language",
+    "paraphrases": [
+      "(2000) A guide to worldwide cowries. Lodovico Castelvetro speaks",
+      "It is managed by Stockport NHS Foundation Trust. Lodovico Castelvetro writes in"
+    ],
+    "correct": " Italian",
+    "foil": " French",
+    "correct_id": 8200,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18422,
+    "subject": "claude closky",
+    "relation": "P1412",
+    "prompt": "Claude Closky speaks",
+    "paraphrases": [
+      "R. Lockwood and Son, 1886. Claude Closky speaks the language",
+      "The route was extended in 2014 to Gilbert. Claude Closky writes in"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 390,
+    "subject": "abraham fraenkel",
+    "relation": "P1412",
+    "prompt": "Abraham Fraenkel writes in",
+    "paraphrases": [
+      "She and Lorca had a previous romantic relationship. Abraham Fraenkel speaks",
+      "Both were sometime actors and Mara a sometime singer. The language used by Abraham Fraenkel is"
+    ],
+    "correct": " Hebrew",
+    "foil": " Norwegian",
+    "correct_id": 16505,
+    "foil_id": 22158,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 7744,
+    "subject": "derrick sherwin",
+    "relation": "P1412",
+    "prompt": "Derrick Sherwin writes in",
+    "paraphrases": [
+      "They are steroids and include derivatives of progesterone and testosterone. The language used by Derrick Sherwin is",
+      "Jackson and George Whalley. Derrick Sherwin speaks"
+    ],
+    "correct": " English",
+    "foil": " French",
+    "correct_id": 3594,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 2477,
+    "subject": "rosanna fratello",
+    "relation": "P1412",
+    "prompt": "The language used by Rosanna Fratello is",
+    "paraphrases": [
+      "Courtney Shands)\n VS-71: 15 SBD Dauntless scout bombers (Lt. Cmdr. Rosanna Fratello writes in",
+      "Typically they are two or three digits. Rosanna Fratello speaks"
+    ],
+    "correct": " Italian",
+    "foil": " Hebrew",
+    "correct_id": 8200,
+    "foil_id": 16505,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14465,
+    "subject": "alfred cort haddon",
+    "relation": "P1412",
+    "prompt": "Alfred Cort Haddon speaks",
+    "paraphrases": [
+      "& Greuter\nJacobaea aquatica (Hill) \"G.Gaertn., B.Mey. Alfred Cort Haddon writes in",
+      "Another influence was probably the Basilica of San Zeno, Verona. Alfred Cort Haddon speaks the language"
+    ],
+    "correct": " English",
+    "foil": " Spanish",
+    "correct_id": 3594,
+    "foil_id": 7897,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3435,
+    "subject": "abbas kiarostami",
+    "relation": "P1412",
+    "prompt": "Abbas Kiarostami speaks the language",
+    "paraphrases": [
+      "No. Abbas Kiarostami writes in",
+      "or E.S.L) and classes in personal and professional enrichment. Abbas Kiarostami speaks"
+    ],
+    "correct": " Persian",
+    "foil": " Latin",
+    "correct_id": 22035,
+    "foil_id": 9133,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 63,
+    "subject": "james hardiman",
+    "relation": "P1412",
+    "prompt": "James Hardiman speaks",
+    "paraphrases": [
+      "The median age was 37 years. James Hardiman writes in",
+      "October 23: Yuri Norstein's Hedgehog in the Fog premiers. James Hardiman speaks the language"
+    ],
+    "correct": " English",
+    "foil": " Italian",
+    "correct_id": 3594,
+    "foil_id": 8200,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3947,
+    "subject": "jean cruveilhier",
+    "relation": "P1412",
+    "prompt": "The language used by Jean Cruveilhier is",
+    "paraphrases": [
+      "Flame of Recca: Final Burning features 24 playable characters. Jean Cruveilhier speaks the language",
+      "Ed. Jean Cruveilhier writes in"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 17960,
+    "subject": "janet street-porter",
+    "relation": "P1412",
+    "prompt": "Janet Street-Porter writes in",
+    "paraphrases": [
+      "Langley Porter Institute and Psychiatry in Northern California: 1943-1975. Janet Street-Porter speaks the language",
+      "The film premiered in TNT on December 8, 2002. The language used by Janet Street-Porter is"
+    ],
+    "correct": " English",
+    "foil": " French",
+    "correct_id": 3594,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 20568,
+    "subject": "natalia pushkina",
+    "relation": "P1412",
+    "prompt": "The language used by Natalia Pushkina is",
+    "paraphrases": [
+      "TEDTalksDirector. Natalia Pushkina speaks the language",
+      "Batting second is also called \"last at-bat\". Natalia Pushkina speaks"
+    ],
+    "correct": " Russian",
+    "foil": " Spanish",
+    "correct_id": 3394,
+    "foil_id": 7897,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13184,
+    "subject": "nescio",
+    "relation": "P1412",
+    "prompt": "Nescio writes in",
+    "paraphrases": [
+      "Pennsylvania - Required as part of the annual safety inspection. Nescio speaks the language",
+      "He was sent into exile. The language used by Nescio is"
+    ],
+    "correct": " Dutch",
+    "foil": " Swedish",
+    "correct_id": 10914,
+    "foil_id": 14023,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 16486,
+    "subject": "jiang qinqin",
+    "relation": "P1412",
+    "prompt": "The language used by Jiang Qinqin is",
+    "paraphrases": [
+      "Eduard Petrov (born 13 March 1963) is a Soviet swimmer. Jiang Qinqin speaks the language",
+      "In 1986 the college was restarted. Jiang Qinqin speaks"
+    ],
+    "correct": " Chinese",
+    "foil": " French",
+    "correct_id": 3999,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13667,
+    "subject": "carlos fuentes",
+    "relation": "P1412",
+    "prompt": "Carlos Fuentes speaks the language",
+    "paraphrases": [
+      "Cork Women's F.C. Carlos Fuentes speaks",
+      "Hayauddin, Maj Gen M. (1950). The language used by Carlos Fuentes is"
+    ],
+    "correct": " Spanish",
+    "foil": " Italian",
+    "correct_id": 7897,
+    "foil_id": 8200,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 17298,
+    "subject": "pascal quignard",
+    "relation": "P1412",
+    "prompt": "Pascal Quignard speaks the language",
+    "paraphrases": [
+      "Biography\nAmitay was born in New York City. Pascal Quignard speaks",
+      "Gay, and John. The language used by Pascal Quignard is"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6989,
+    "subject": "anggun",
+    "relation": "P1412",
+    "prompt": "Anggun speaks",
+    "paraphrases": [
+      "1999: Letizia Poli-Palladini (Balliol) and Tobias Reinhardt (Corpus Christi) jointly. Anggun writes in",
+      "style=\"background:maroon; color:white;\" scope=\"col\" colspan=\"2\" align=\"center\"|League Cup\n! The language used by Anggun is"
+    ],
+    "correct": " Indonesian",
+    "foil": " French",
+    "correct_id": 28259,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19241,
+    "subject": "jules roy",
+    "relation": "P103",
+    "prompt": "Jules Roy, speaker of",
+    "paraphrases": [
+      "The show started 21 April 2008. The native language of Jules Roy is",
+      "The population density was 741.4 people per square mile (290.6/km\u00b2). Jules Roy spoke the language"
+    ],
+    "correct": " French",
+    "foil": " Romanian",
+    "correct_id": 4141,
+    "foil_id": 34344,
+    "split": "reference"
+  },
+  {
+    "fact_id": 465,
+    "subject": "louis bonaparte",
+    "relation": "P103",
+    "prompt": "Louis Bonaparte spoke the language",
+    "paraphrases": [
+      "They live together in Munich since Kiefer joined SOKO 5113. The mother tongue of Louis Bonaparte is",
+      "- Small Fork-fern\nTmesipteris sigmatifolia Chinn. Louis Bonaparte, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14131,
+    "subject": "bernard blancan",
+    "relation": "P103",
+    "prompt": "Bernard Blancan is a native speaker of",
+    "paraphrases": [
+      "In  it had a population of . Bernard Blancan, a native",
+      "Gabriel Ferdinand Milan (ca. Bernard Blancan, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Spanish",
+    "correct_id": 4141,
+    "foil_id": 7897,
+    "split": "reference"
+  },
+  {
+    "fact_id": 18808,
+    "subject": "alfred marie-jeanne",
+    "relation": "P103",
+    "prompt": "Alfred Marie-Jeanne spoke the language",
+    "paraphrases": [
+      "is the fifth single by Japanese singer Kyary Pamyu Pamyu. The mother tongue of Alfred Marie-Jeanne is",
+      "Volumen 2. Alfred Marie-Jeanne, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "reference"
+  },
+  {
+    "fact_id": 5660,
+    "subject": "hannah szenes",
+    "relation": "P103",
+    "prompt": "The mother tongue of Hannah Szenes is",
+    "paraphrases": [
+      "An association agreement helps prepare for this first step. Hannah Szenes, a native",
+      "was a professional Japanese baseball player, coach, and manager. Hannah Szenes is a native speaker of"
+    ],
+    "correct": " Hungarian",
+    "foil": " Russian",
+    "correct_id": 27304,
+    "foil_id": 3394,
+    "split": "reference"
+  },
+  {
+    "fact_id": 20607,
+    "subject": "hans peter anvin",
+    "relation": "P103",
+    "prompt": "Hans Peter Anvin, a native",
+    "paraphrases": [
+      "\u2014 \u041b: \u0425\u0443\u0434\u043e\u0436\u043d\u0438\u043a \u0420\u0421\u0424\u0421\u0420, 1990. Hans Peter Anvin spoke the language",
+      "The lawsuits against the Ramseys were dismissed. Hans Peter Anvin, speaker of"
+    ],
+    "correct": " Swedish",
+    "foil": " Dutch",
+    "correct_id": 14023,
+    "foil_id": 10914,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14588,
+    "subject": "min gyu-dong",
+    "relation": "P103",
+    "prompt": "The mother tongue of Min Gyu-dong is",
+    "paraphrases": [
+      "Nepenthes borneensis is considered a synonym of this species. Min Gyu-dong is a native speaker of",
+      "The college is affiliated to Lalit Narayan Mithila University. Min Gyu-dong spoke the language"
+    ],
+    "correct": " Korean",
+    "foil": " French",
+    "correct_id": 6983,
+    "foil_id": 4141,
+    "split": "reference"
+  },
+  {
+    "fact_id": 3631,
+    "subject": "charles de rochefort",
+    "relation": "P103",
+    "prompt": "The native language of Charles de Rochefort is",
+    "paraphrases": [
+      "while these words are written over the frame. Charles de Rochefort spoke the language",
+      "page(47). Charles de Rochefort is a native speaker of"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "reference"
+  },
+  {
+    "fact_id": 19784,
+    "subject": "irina shayk",
+    "relation": "P103",
+    "prompt": "The mother tongue of Irina Shayk is",
+    "paraphrases": [
+      "Clay Township is a township in Washington County, Iowa, USA. Irina Shayk spoke the language",
+      "The time signature changes to a combination of  and . The native language of Irina Shayk is"
+    ],
+    "correct": " Russian",
+    "foil": " French",
+    "correct_id": 3394,
+    "foil_id": 4141,
+    "split": "reference"
+  },
+  {
+    "fact_id": 2335,
+    "subject": "mathieu de montmorency",
+    "relation": "P103",
+    "prompt": "Mathieu de Montmorency is a native speaker of",
+    "paraphrases": [
+      "The total area is 6.14\u00a0km\u00b2. Mathieu de Montmorency, speaker of",
+      "1999. The mother tongue of Mathieu de Montmorency is"
+    ],
+    "correct": " French",
+    "foil": " Italian",
+    "correct_id": 4141,
+    "foil_id": 8200,
+    "split": "reference"
+  },
+  {
+    "fact_id": 12412,
+    "subject": "jacques mauclair",
+    "relation": "P103",
+    "prompt": "Jacques Mauclair, a native",
+    "paraphrases": [
+      "He was awarded the United Nations Peace Medal in 1977. The mother tongue of Jacques Mauclair is",
+      "1925. Jacques Mauclair, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2972,
+    "subject": "jacques dumesnil",
+    "relation": "P103",
+    "prompt": "Jacques Dumesnil, speaker of",
+    "paraphrases": [
+      "4 November - J\u00e9r\u00f4me Leroy, soccer player. Jacques Dumesnil is a native speaker of",
+      "36 (published 1909)\n\nChamber music\n String Quartet No. Jacques Dumesnil, a native"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 19713,
+    "subject": "thierry lhermitte",
+    "relation": "P103",
+    "prompt": "Thierry Lhermitte, speaker of",
+    "paraphrases": [
+      "The collection opened to the public on December 25, 1873. The native language of Thierry Lhermitte is",
+      "The first headmistress was Helen Downs. Thierry Lhermitte is a native speaker of"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 15396,
+    "subject": "pietro mennea",
+    "relation": "P103",
+    "prompt": "The mother tongue of Pietro Mennea is",
+    "paraphrases": [
+      "First Prize of the Annual Meyerhold Assembly, Moscow\n2010. The native language of Pietro Mennea is",
+      "He was promoted to major general on November 29, 1862. Pietro Mennea, a native"
+    ],
+    "correct": " Italian",
+    "foil": " French",
+    "correct_id": 8200,
+    "foil_id": 4141,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2404,
+    "subject": "alex ferguson",
+    "relation": "P103",
+    "prompt": "The native language of Alex Ferguson is",
+    "paraphrases": [
+      "Randolf Flores, SVD, SSL, PhD and STD \u2013 2014\u20132017\n Fr. Alex Ferguson is a native speaker of",
+      "Other biographers and historians have characterised Churchill as a liberal. Alex Ferguson, a native"
+    ],
+    "correct": " English",
+    "foil": " Swedish",
+    "correct_id": 3594,
+    "foil_id": 14023,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 17449,
+    "subject": "edmond michelet",
+    "relation": "P103",
+    "prompt": "Edmond Michelet is a native speaker of",
+    "paraphrases": [
+      "The siphonal canal is very short. The mother tongue of Edmond Michelet is",
+      "Diocesan is derived from the words Diocese and Dio. Edmond Michelet spoke the language"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 10479,
+    "subject": "louis gallet",
+    "relation": "P103",
+    "prompt": "Louis Gallet spoke the language",
+    "paraphrases": [
+      "The devil\nOne other of his interpretations deserves mention. The native language of Louis Gallet is",
+      "He was therefore giving his Cambridge supporters a free hand. Louis Gallet, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 1886,
+    "subject": "jacobus revius",
+    "relation": "P103",
+    "prompt": "Jacobus Revius, a native",
+    "paraphrases": [
+      "He worked with R.D. The native language of Jacobus Revius is",
+      "She is a Captain in the Guam Army National Guard. Jacobus Revius, speaker of"
+    ],
+    "correct": " Dutch",
+    "foil": " French",
+    "correct_id": 10914,
+    "foil_id": 4141,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 3780,
+    "subject": "emmanuel hocquard",
+    "relation": "P103",
+    "prompt": "Emmanuel Hocquard, a native",
+    "paraphrases": [
+      "Irfan Khan (born 28 December 2002) is a Pakistani cricketer. Emmanuel Hocquard, speaker of",
+      "It belongs to the hunt game family. Emmanuel Hocquard spoke the language"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 2810,
+    "subject": "laura smet",
+    "relation": "P103",
+    "prompt": "Laura Smet, speaker of",
+    "paraphrases": [
+      "Toppers was ordered to pay the woman $20,000. The mother tongue of Laura Smet is",
+      "Fleet\n\n1-28 Brush Electrical Company 1903 \u00a3527 each. Laura Smet, a native"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 5062,
+    "subject": "gleb kotelnikov",
+    "relation": "P103",
+    "prompt": "Gleb Kotelnikov, a native",
+    "paraphrases": [
+      "10 June - Christophe Bassons, cyclist. Gleb Kotelnikov is a native speaker of",
+      "The works supervisor was ES Hunt. The mother tongue of Gleb Kotelnikov is"
+    ],
+    "correct": " Russian",
+    "foil": " French",
+    "correct_id": 3394,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 8689,
+    "subject": "louis dutens",
+    "relation": "P103",
+    "prompt": "The native language of Louis Dutens is",
+    "paraphrases": [
+      "Revoy is married to illustrator Kelly Murphy. Louis Dutens spoke the language",
+      "It is close to the palm tree forest of Vai. Louis Dutens is a native speaker of"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 11640,
+    "subject": "alexander penn",
+    "relation": "P103",
+    "prompt": "Alexander Penn spoke the language",
+    "paraphrases": [
+      "The Illinois general election was held on November 6, 2012. Alexander Penn, a native",
+      "The population density was 1,435.3 people per square mile (553.4/km\u00b2). Alexander Penn is a native speaker of"
+    ],
+    "correct": " Russian",
+    "foil": " French",
+    "correct_id": 3394,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 5541,
+    "subject": "slava zaitsev",
+    "relation": "P103",
+    "prompt": "Slava Zaitsev, a native",
+    "paraphrases": [
+      "(1825). The native language of Slava Zaitsev is",
+      "See also \n Tripod head\n\nReferences\n\nCategory:Cinematography\nCategory:Photography equipment\nCategory:Television terminology Slava Zaitsev, speaker of"
+    ],
+    "correct": " Russian",
+    "foil": " English",
+    "correct_id": 3394,
+    "foil_id": 3594,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 17787,
+    "subject": "gustaaf schlegel",
+    "relation": "P103",
+    "prompt": "Gustaaf Schlegel, speaker of",
+    "paraphrases": [
+      "Porter started his career with D12 in the mid-1990s. Gustaaf Schlegel, a native",
+      "The company produces Golden Guinea beer. The native language of Gustaaf Schlegel is"
+    ],
+    "correct": " Dutch",
+    "foil": " German",
+    "correct_id": 10914,
+    "foil_id": 2679,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6639,
+    "subject": "michel ciment",
+    "relation": "P103",
+    "prompt": "Michel Ciment, a native",
+    "paraphrases": [
+      "During intelligence gathering by police or private investigators. Michel Ciment, speaker of",
+      "Note that activities and equilibrium constants are dimensionless numbers. The mother tongue of Michel Ciment is"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 7853,
+    "subject": "adolphe pinard",
+    "relation": "P103",
+    "prompt": "Adolphe Pinard spoke the language",
+    "paraphrases": [
+      "(northern light (Pl., Nominative) \u2013 be (3rd P. The native language of Adolphe Pinard is",
+      "2011 Premio Sergio Motta em Arte e technologia, S\u00e3o Paulo. Adolphe Pinard is a native speaker of"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6356,
+    "subject": "jean-pierre andrevon",
+    "relation": "P103",
+    "prompt": "Jean-Pierre Andrevon spoke the language",
+    "paraphrases": [
+      "Lockage usually takes between 15 and 20 minutes. Jean-Pierre Andrevon is a native speaker of",
+      "The major novelists of the time were not neglected. Jean-Pierre Andrevon, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 16587,
+    "subject": "barack obama",
+    "relation": "P103",
+    "prompt": "Barack Obama spoke the language",
+    "paraphrases": [
+      "Therefore, for even n there is no anomaly. Barack Obama is a native speaker of",
+      "The per capita income for the county was $27,732. Barack Obama, a native"
+    ],
+    "correct": " English",
+    "foil": " French",
+    "correct_id": 3594,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3988,
+    "subject": "michel subor",
+    "relation": "P103",
+    "prompt": "Michel Subor, speaker of",
+    "paraphrases": [
+      "The first is black music as it exists alone. The native language of Michel Subor is",
+      "Administrative divisions\nThe province includes 92 comuni. The mother tongue of Michel Subor is"
+    ],
+    "correct": " French",
+    "foil": " Italian",
+    "correct_id": 4141,
+    "foil_id": 8200,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 2570,
+    "subject": "suzy vernon",
+    "relation": "P103",
+    "prompt": "Suzy Vernon spoke the language",
+    "paraphrases": [
+      "Harumi F\u016bki composed the series' music. Suzy Vernon is a native speaker of",
+      "The bank currently (late 2017) has a share buyback programme. Suzy Vernon, a native"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18831,
+    "subject": "ginette leclerc",
+    "relation": "P103",
+    "prompt": "The native language of Ginette Leclerc is",
+    "paraphrases": [
+      "Major works\n\nStage works\nAngelus novus (1997/2000). Ginette Leclerc is a native speaker of",
+      "But his theory is used by other authors. Ginette Leclerc spoke the language"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14430,
+    "subject": "eustache-hyacinthe langlois",
+    "relation": "P103",
+    "prompt": "Eustache-Hyacinthe Langlois, a native",
+    "paraphrases": [
+      "Population \nIn 2011, Masoudieh had a population of 74,500 people. The native language of Eustache-Hyacinthe Langlois is",
+      "Schiller in his lengthy essay \"Axioms as Postulates\". Eustache-Hyacinthe Langlois is a native speaker of"
+    ],
+    "correct": " French",
+    "foil": " Russian",
+    "correct_id": 4141,
+    "foil_id": 3394,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18079,
+    "subject": "anton nilson",
+    "relation": "P103",
+    "prompt": "The mother tongue of Anton Nilson is",
+    "paraphrases": [
+      "10.46 billion. Anton Nilson, a native",
+      "Pines are prone to inter-specific breeding. Anton Nilson is a native speaker of"
+    ],
+    "correct": " Swedish",
+    "foil": " French",
+    "correct_id": 14023,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6385,
+    "subject": "maurice risch",
+    "relation": "P103",
+    "prompt": "Maurice Risch spoke the language",
+    "paraphrases": [
+      "Only 331 SD70M-2's were built. Maurice Risch, a native",
+      "Oxford: Berg, pp. Maurice Risch, speaker of"
+    ],
+    "correct": " French",
+    "foil": " Italian",
+    "correct_id": 4141,
+    "foil_id": 8200,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18608,
+    "subject": "maurice clavel",
+    "relation": "P103",
+    "prompt": "Maurice Clavel is a native speaker of",
+    "paraphrases": [
+      "Zebra Dun. Maurice Clavel, speaker of",
+      "Marginalia 3. Maurice Clavel, a native"
+    ],
+    "correct": " French",
+    "foil": " English",
+    "correct_id": 4141,
+    "foil_id": 3594,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 6645,
+    "subject": "vladimir mayakovsky",
+    "relation": "P103",
+    "prompt": "Vladimir Mayakovsky is a native speaker of",
+    "paraphrases": [
+      "WDAS's studios and offices are located in Bala Cynwyd. Vladimir Mayakovsky, speaker of",
+      "& Bertozzi, A.L., \"Vorticity and Incompressible Flow\". The mother tongue of Vladimir Mayakovsky is"
+    ],
+    "correct": " Russian",
+    "foil": " French",
+    "correct_id": 3394,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3820,
+    "subject": "bas jan ader",
+    "relation": "P103",
+    "prompt": "Bas Jan Ader is a native speaker of",
+    "paraphrases": [
+      "A different narration is given by Callimachus. The native language of Bas Jan Ader is",
+      "1 on the U.S. and French Amazon.com websites; No. Bas Jan Ader, a native"
+    ],
+    "correct": " Dutch",
+    "foil": " French",
+    "correct_id": 10914,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 3108,
+    "subject": "virgil",
+    "relation": "P103",
+    "prompt": "Virgil is a native speaker of",
+    "paraphrases": [
+      "K.Mettupalayam  is fully surrounded by fertile land. The native language of Virgil is",
+      "The film's art direction was by Julius von Borsody. Virgil, speaker of"
+    ],
+    "correct": " Latin",
+    "foil": " French",
+    "correct_id": 9133,
+    "foil_id": 4141,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 8404,
+    "subject": "kad merad",
+    "relation": "P103",
+    "prompt": "The native language of Kad Merad is",
+    "paraphrases": [
+      "Ed. The mother tongue of Kad Merad is",
+      "3 (October 2013). Kad Merad spoke the language"
+    ],
+    "correct": " French",
+    "foil": " Dutch",
+    "correct_id": 4141,
+    "foil_id": 10914,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15784,
+    "subject": "nissan cima",
+    "relation": "P176",
+    "prompt": "Nissan Cima, developed by",
+    "paraphrases": [
+      "Its largest employers are the Julius-Maximilians-University and the municipality. Nissan Cima, produced by",
+      "The corallites are less than  in diameter. Nissan Cima is a product of"
+    ],
+    "correct": " Nissan",
+    "foil": " Dodge",
+    "correct_id": 28190,
+    "foil_id": 26048,
+    "split": "reference"
+  },
+  {
+    "fact_id": 1828,
+    "subject": "geo metro",
+    "relation": "P176",
+    "prompt": "Geo Metro, produced by",
+    "paraphrases": [
+      "\u00abHaiti\u00bb (2010) devoted to the earthquake in Haiti. Geo Metro, developed by",
+      "Lalonde scored the first goal for the Montreal Canadiens. Geo Metro is a product of"
+    ],
+    "correct": " Suzuki",
+    "foil": " Honda",
+    "correct_id": 35807,
+    "foil_id": 20059,
+    "split": "reference"
+  },
+  {
+    "fact_id": 12174,
+    "subject": "honda st1300",
+    "relation": "P176",
+    "prompt": "Honda ST1300, produced by",
+    "paraphrases": [
+      "Daki is a village in Bamyan Province in northern-central Afghanistan. Honda ST1300 is produced by",
+      "Nicholls Street in New Orleans. Honda ST1300, created by"
+    ],
+    "correct": " Honda",
+    "foil": " Renault",
+    "correct_id": 20059,
+    "foil_id": 44083,
+    "split": "reference"
+  },
+  {
+    "fact_id": 9920,
+    "subject": "suzuki gsx-r series",
+    "relation": "P176",
+    "prompt": "Suzuki GSX-R series is developed by",
+    "paraphrases": [
+      "LBC Information Services, Sydney. Suzuki GSX-R series, developed by",
+      "Discrete\n . Suzuki GSX-R series is a product of"
+    ],
+    "correct": " Suzuki",
+    "foil": " Intel",
+    "correct_id": 35807,
+    "foil_id": 8180,
+    "split": "reference"
+  },
+  {
+    "fact_id": 14656,
+    "subject": "nissan pathfinder",
+    "relation": "P176",
+    "prompt": "Nissan Pathfinder is produced by",
+    "paraphrases": [
+      "Leonard, Karen, Indian Literature, Delhi, 1968. Nissan Pathfinder, developed by",
+      "There then follows a minute description of Hell and Heaven. Nissan Pathfinder is developed by"
+    ],
+    "correct": " Nissan",
+    "foil": " Honda",
+    "correct_id": 28190,
+    "foil_id": 20059,
+    "split": "reference"
+  },
+  {
+    "fact_id": 15514,
+    "subject": "nissan civilian",
+    "relation": "P176",
+    "prompt": "Nissan Civilian is developed by",
+    "paraphrases": [
+      "Camps for Togolese refugees in Ghana also were reportedly bombarded. Nissan Civilian, created by",
+      "Cambridge University Press, 2000. Nissan Civilian, developed by"
+    ],
+    "correct": " Nissan",
+    "foil": " Toyota",
+    "correct_id": 28190,
+    "foil_id": 20182,
+    "split": "reference"
+  },
+  {
+    "fact_id": 15088,
+    "subject": "jeep grand cherokee",
+    "relation": "P176",
+    "prompt": "Jeep Grand Cherokee, developed by",
+    "paraphrases": [
+      "44, pp. Jeep Grand Cherokee is produced by",
+      "Controlled by Quba in 1768-89. Jeep Grand Cherokee is created by"
+    ],
+    "correct": " Chrysler",
+    "foil": " Renault",
+    "correct_id": 36477,
+    "foil_id": 44083,
+    "split": "reference"
+  },
+  {
+    "fact_id": 12649,
+    "subject": "nissan cedric",
+    "relation": "P176",
+    "prompt": "Nissan Cedric is a product of",
+    "paraphrases": [
+      "\"Wet feathers/Wrapped around a stone/Before the incoming tide, Carrick\" (1999). Nissan Cedric is produced by",
+      "Louis Ciminelli has had legal issues in the past. Nissan Cedric, produced by"
+    ],
+    "correct": " Nissan",
+    "foil": " BMW",
+    "correct_id": 28190,
+    "foil_id": 19339,
+    "split": "reference"
+  },
+  {
+    "fact_id": 12066,
+    "subject": "chevrolet chevelle laguna",
+    "relation": "P176",
+    "prompt": "Chevrolet Chevelle Laguna, produced by",
+    "paraphrases": [
+      "Irwin organizes a plot to throw the prison into chaos. Chevrolet Chevelle Laguna is produced by",
+      "Now, global capitalism is carrying out this aggression. Chevrolet Chevelle Laguna is a product of"
+    ],
+    "correct": " Chevrolet",
+    "foil": " Toyota",
+    "correct_id": 35398,
+    "foil_id": 20182,
+    "split": "reference"
+  },
+  {
+    "fact_id": 5489,
+    "subject": "dodge custom royal",
+    "relation": "P176",
+    "prompt": "Dodge Custom Royal, produced by",
+    "paraphrases": [
+      "If he struggles, he will continue to play. Dodge Custom Royal, developed by",
+      "She worked as a legislative aide to Del. Dodge Custom Royal is developed by"
+    ],
+    "correct": " Dodge",
+    "foil": " Fiat",
+    "correct_id": 26048,
+    "foil_id": 23327,
+    "split": "reference"
+  },
+  {
+    "fact_id": 21770,
+    "subject": "infiniti q45",
+    "relation": "P176",
+    "prompt": "Infiniti Q45 is produced by",
+    "paraphrases": [
+      "Clinton P. Anderson (D)\n 1. Infiniti Q45, produced by",
+      "Voicule\u021b is a Romanian surname. Infiniti Q45, developed by"
+    ],
+    "correct": " Nissan",
+    "foil": " Toyota",
+    "correct_id": 28190,
+    "foil_id": 20182,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 16744,
+    "subject": "chevrolet s-10",
+    "relation": "P176",
+    "prompt": "Chevrolet S-10, created by",
+    "paraphrases": [
+      "This was done to preserve the meeting space below intact. Chevrolet S-10, developed by",
+      "Hard-scrabble life for her from childhood. Chevrolet S-10 is produced by"
+    ],
+    "correct": " Chevrolet",
+    "foil": " Iran",
+    "correct_id": 35398,
+    "foil_id": 4068,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 5837,
+    "subject": "ipod",
+    "relation": "P176",
+    "prompt": "iPod, created by",
+    "paraphrases": [
+      "It has six lecture theatres. iPod, produced by",
+      "Put weigh on developing human resources for the future research. iPod, developed by"
+    ],
+    "correct": " Apple",
+    "foil": " Boeing",
+    "correct_id": 4196,
+    "foil_id": 17880,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 17423,
+    "subject": "windows 7",
+    "relation": "P176",
+    "prompt": "Windows 7 is a product of",
+    "paraphrases": [
+      "and 2 colleges & polytechnic in Tirur. Windows 7 is produced by",
+      "Boydell Press, 2007. Windows 7 is developed by"
+    ],
+    "correct": " Microsoft",
+    "foil": " Porsche",
+    "correct_id": 5413,
+    "foil_id": 28367,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 5177,
+    "subject": "toyota corolla verso",
+    "relation": "P176",
+    "prompt": "Toyota Corolla Verso is a product of",
+    "paraphrases": [
+      "References \n\nCategory:Populated places in Bostanabad County Toyota Corolla Verso, developed by",
+      "The feedback polynomial/mask is the same for CM and CL. Toyota Corolla Verso, created by"
+    ],
+    "correct": " Toyota",
+    "foil": " IBM",
+    "correct_id": 20182,
+    "foil_id": 19764,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 17223,
+    "subject": "renault avantime",
+    "relation": "P176",
+    "prompt": "Renault Avantime is a product of",
+    "paraphrases": [
+      "Similar species \n\nThe main physical distinctions between Ae. Renault Avantime is produced by",
+      "Each skill can be upgraded up to three times. Renault Avantime, created by"
+    ],
+    "correct": " Renault",
+    "foil": " Fiat",
+    "correct_id": 44083,
+    "foil_id": 23327,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 14464,
+    "subject": "honda cr-x",
+    "relation": "P176",
+    "prompt": "Honda CR-X is created by",
+    "paraphrases": [
+      "WINFIELD S. HANCOCK, 1878\u20131886\n\nJOHN M. SCHOFIELD, 1887\u20131897\n\nNELSON A. Honda CR-X is a product of",
+      "Alphonzo E. Bell Jr. (R)\n . Honda CR-X, produced by"
+    ],
+    "correct": " Honda",
+    "foil": " Nissan",
+    "correct_id": 20059,
+    "foil_id": 28190,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 12222,
+    "subject": "porsche 914",
+    "relation": "P176",
+    "prompt": "Porsche 914, produced by",
+    "paraphrases": [
+      "Horses\n\nOriginally, most docking was done for practical purposes. Porsche 914, created by",
+      "The attacking forces at this time were in three groups. Porsche 914 is a product of"
+    ],
+    "correct": " Porsche",
+    "foil": " Chevrolet",
+    "correct_id": 28367,
+    "foil_id": 35398,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 7562,
+    "subject": "fiat 132/argenta",
+    "relation": "P176",
+    "prompt": "Fiat 132/Argenta is produced by",
+    "paraphrases": [
+      "He taught me everything not to do. Fiat 132/Argenta, produced by",
+      "In the station, riders board the train sitting down. Fiat 132/Argenta is developed by"
+    ],
+    "correct": " Fiat",
+    "foil": " Boeing",
+    "correct_id": 23327,
+    "foil_id": 17880,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 18718,
+    "subject": "sega pico",
+    "relation": "P176",
+    "prompt": "Sega Pico, created by",
+    "paraphrases": [
+      "The final individual classification was the young rider classification. Sega Pico is created by",
+      "Pre\u0161ov 1995. Sega Pico, developed by"
+    ],
+    "correct": " Sega",
+    "foil": " Microsoft",
+    "correct_id": 29490,
+    "foil_id": 5413,
+    "split": "discovery"
+  },
+  {
+    "fact_id": 18145,
+    "subject": "toyota gt-86",
+    "relation": "P176",
+    "prompt": "Toyota GT-86, produced by",
+    "paraphrases": [
+      "In the secondary eclipses, the brightness drops to magnitude 5.74. Toyota GT-86 is developed by",
+      "In September 2014, Toki\u0107 signed a contract with Aris Limassol. Toyota GT-86 is produced by"
+    ],
+    "correct": " Toyota",
+    "foil": " Fiat",
+    "correct_id": 20182,
+    "foil_id": 23327,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13413,
+    "subject": "chevrolet orlando",
+    "relation": "P176",
+    "prompt": "Chevrolet Orlando, created by",
+    "paraphrases": [
+      "He studied law. Chevrolet Orlando is created by",
+      "Despite the bitterly cold conditions, the Allies prevailed. Chevrolet Orlando is developed by"
+    ],
+    "correct": " Chevrolet",
+    "foil": " Cadillac",
+    "correct_id": 35398,
+    "foil_id": 46089,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 16923,
+    "subject": "bmw 5 series",
+    "relation": "P176",
+    "prompt": "BMW 5 Series, produced by",
+    "paraphrases": [
+      "Example 2. BMW 5 Series, created by",
+      "New Zealand have now won the series. BMW 5 Series is produced by"
+    ],
+    "correct": " BMW",
+    "foil": " Dodge",
+    "correct_id": 19339,
+    "foil_id": 26048,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19160,
+    "subject": "dodge 500",
+    "relation": "P176",
+    "prompt": "Dodge 500 is produced by",
+    "paraphrases": [
+      "non-playing staff Dodge 500 is developed by",
+      "Nevertheless, he already was a member of the Composer's Union. Dodge 500, produced by"
+    ],
+    "correct": " Dodge",
+    "foil": " IBM",
+    "correct_id": 26048,
+    "foil_id": 19764,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 5831,
+    "subject": "chevrolet astro",
+    "relation": "P176",
+    "prompt": "Chevrolet Astro is developed by",
+    "paraphrases": [
+      "3985 is occupied by steam locomotive 3985). Chevrolet Astro, developed by",
+      "Wyshmaster maintains his original focus for every artist online. Chevrolet Astro, created by"
+    ],
+    "correct": " Chevrolet",
+    "foil": " Fiat",
+    "correct_id": 35398,
+    "foil_id": 23327,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19187,
+    "subject": "toyota verossa",
+    "relation": "P176",
+    "prompt": "Toyota Verossa, produced by",
+    "paraphrases": [
+      "Chasmata\n\nThere is one named chasm on Oberon. Toyota Verossa, developed by",
+      "References\n\nCategory:Islands of Newfoundland and Labrador Toyota Verossa is a product of"
+    ],
+    "correct": " Toyota",
+    "foil": " Triumph",
+    "correct_id": 20182,
+    "foil_id": 41337,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 624,
+    "subject": "fiat 126",
+    "relation": "P176",
+    "prompt": "Fiat 126, produced by",
+    "paraphrases": [
+      "Therefore, the next four teams entered the divisional semifinals. Fiat 126, created by",
+      "The Hamilton Majors drop out of league. Fiat 126 is produced by"
+    ],
+    "correct": " Fiat",
+    "foil": " Apple",
+    "correct_id": 23327,
+    "foil_id": 4196,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 13808,
+    "subject": "fiat cinquecento",
+    "relation": "P176",
+    "prompt": "Fiat Cinquecento, developed by",
+    "paraphrases": [
+      "D.S., Popes, Cardinals and War (London: I.B. Fiat Cinquecento is created by",
+      "Soundtrack\nSoundtrack was composed by Jatin-Lalit. Fiat Cinquecento, produced by"
+    ],
+    "correct": " Fiat",
+    "foil": " Nintendo",
+    "correct_id": 23327,
+    "foil_id": 9714,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 15228,
+    "subject": "lancia flavia",
+    "relation": "P176",
+    "prompt": "Lancia Flavia, created by",
+    "paraphrases": [
+      "1906)\n March 22\n Charles Starrett, American actor (b. Lancia Flavia is created by",
+      "References\n\nCategory:Populated places in Bardiya District Lancia Flavia is developed by"
+    ],
+    "correct": " Fiat",
+    "foil": " Toyota",
+    "correct_id": 23327,
+    "foil_id": 20182,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 4499,
+    "subject": "nokia e72",
+    "relation": "P176",
+    "prompt": "Nokia E72, developed by",
+    "paraphrases": [
+      "\u2014 \u0441.143. Nokia E72 is a product of",
+      "The genus contains bioluminescent species. Nokia E72 is created by"
+    ],
+    "correct": " Nokia",
+    "foil": " Chevrolet",
+    "correct_id": 26182,
+    "foil_id": 35398,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 12238,
+    "subject": "toyota coaster",
+    "relation": "P176",
+    "prompt": "Toyota Coaster is a product of",
+    "paraphrases": [
+      "1975-0487, 1989-0279\n\nNurseries\n\nNorth America\n\nQuebec Multiplants, Quebec, Canada. Toyota Coaster is produced by",
+      "Final round\nAlso known as Cuadrangular. Toyota Coaster, created by"
+    ],
+    "correct": " Toyota",
+    "foil": " Microsoft",
+    "correct_id": 20182,
+    "foil_id": 5413,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 18059,
+    "subject": "nissan stagea",
+    "relation": "P176",
+    "prompt": "Nissan Stagea, produced by",
+    "paraphrases": [
+      "He retired from Rutgers in 1863. Nissan Stagea is created by",
+      "Synonymous terms for dendrimer include arborols and cascade molecules. Nissan Stagea is a product of"
+    ],
+    "correct": " Nissan",
+    "foil": " Volvo",
+    "correct_id": 28190,
+    "foil_id": 46950,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 4171,
+    "subject": "renault 21",
+    "relation": "P176",
+    "prompt": "Renault 21, created by",
+    "paraphrases": [
+      "The Edmonton Grays was Edmonton, Alberta's second baseball team. Renault 21, developed by",
+      "MIT Press, 1994. .\n Gunston, Bill and Mike Spick. Renault 21 is developed by"
+    ],
+    "correct": " Renault",
+    "foil": " BMW",
+    "correct_id": 44083,
+    "foil_id": 19339,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 14163,
+    "subject": "kenmore appliances",
+    "relation": "P176",
+    "prompt": "Kenmore Appliances is produced by",
+    "paraphrases": [
+      "8 Maldaha Dakshin (Lok Sabha constituency). Kenmore Appliances, developed by",
+      "Dion Gosling\n( 3.) Kenmore Appliances is a product of"
+    ],
+    "correct": " Sears",
+    "foil": " Nissan",
+    "correct_id": 36895,
+    "foil_id": 28190,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 20054,
+    "subject": "chevrolet corvette c6",
+    "relation": "P176",
+    "prompt": "Chevrolet Corvette C6, produced by",
+    "paraphrases": [
+      "Torah Today: A Renewed Encounter with Scripture, pages 49\u201352. Chevrolet Corvette C6, developed by",
+      "The population was 123 as of 2002. Chevrolet Corvette C6 is developed by"
+    ],
+    "correct": " Chevrolet",
+    "foil": " IBM",
+    "correct_id": 35398,
+    "foil_id": 19764,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 1681,
+    "subject": "dodge colt",
+    "relation": "P176",
+    "prompt": "Dodge Colt, developed by",
+    "paraphrases": [
+      "Mariano Edralin, was found murdered. Dodge Colt, created by",
+      "players\nCategory:Aldershot F.C. Dodge Colt, produced by"
+    ],
+    "correct": " Dodge",
+    "foil": " Toyota",
+    "correct_id": 26048,
+    "foil_id": 20182,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 19881,
+    "subject": "sony nex-5",
+    "relation": "P176",
+    "prompt": "Sony NEX-5, produced by",
+    "paraphrases": [
+      "1929)\n Pop Smoke, rapper (b. Sony NEX-5 is created by",
+      "NAATI certification for interpreters is awarded in both directions. Sony NEX-5 is produced by"
+    ],
+    "correct": " Sony",
+    "foil": " Suzuki",
+    "correct_id": 10184,
+    "foil_id": 35807,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 7480,
+    "subject": "renault 4cv",
+    "relation": "P176",
+    "prompt": "Renault 4CV is produced by",
+    "paraphrases": [
+      "She married Thomas Nelson Strother (b. Renault 4CV is a product of",
+      "Hanken was awarded the EQUIS accreditation in 2000. Renault 4CV is developed by"
+    ],
+    "correct": " Renault",
+    "foil": " Mercury",
+    "correct_id": 44083,
+    "foil_id": 21673,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 1408,
+    "subject": "suzuki gt750",
+    "relation": "P176",
+    "prompt": "Suzuki GT750 is developed by",
+    "paraphrases": [
+      "It forms the legislative body of the province. Suzuki GT750 is created by",
+      "Moccasin began as a homestead community. Suzuki GT750 is produced by"
+    ],
+    "correct": " Suzuki",
+    "foil": " Honda",
+    "correct_id": 35807,
+    "foil_id": 20059,
+    "split": "evaluation"
+  },
+  {
+    "fact_id": 20166,
+    "subject": "renault twingo",
+    "relation": "P176",
+    "prompt": "Renault Twingo, produced by",
+    "paraphrases": [
+      "Multicolour tagging is also possible. Renault Twingo is produced by",
+      "Eteobalea enchrysa is a moth in the family Cosmopterigidae. Renault Twingo is a product of"
+    ],
+    "correct": " Renault",
+    "foil": " Nokia",
+    "correct_id": 44083,
+    "foil_id": 26182,
+    "split": "evaluation"
+  }
+]
