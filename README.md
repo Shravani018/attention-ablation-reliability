@@ -1,51 +1,63 @@
-# When Does Attention Head Ablation Mislead Factual Attribution?
 
-An empirical investigation of intervention reliability in GPT-Neo-125M using CounterFact. The study examines whether improvements in contrastive logits reflect better factual recall or disruption of next-token prediction.
+# attention-ablation-reliability
 
-[Research report](https://shravani018.github.io/interpreting-transformer-hallucinations/)
+<p align="center">
+  <img src="https://img.shields.io/badge/Model-GPT--Neo--125M-navy" />
+  <img src="https://img.shields.io/badge/Method-Mechanistic_Interpretability-purple" />
+  <img src="https://img.shields.io/badge/Benchmark-CounterFact-brown" />
+  <img src="https://img.shields.io/badge/Interventions-78%2C400-navy" />
+</p>
+
+An empirical study of attention head ablation in GPT-Neo-125M, examining whether contrastive logit improvements reflect factual recall or prediction disruption. The investigation comprises 78,400 interventions, held-out evaluation and fact-level bootstrap analysis.
+
+[Research report](https://shravani018.github.io/attention-ablation-reliability/)
 
 ## Motivation
 
-The investigation began with an incorrect prediction concerning Marie Curie's birthplace. Zeroing attention head L6H6 reversed the model's preference for "United" over "Poland", but substantially reduced the probability of both answers. Mean replacement produced negligible effects, while further experiments revealed sensitivity to prompt construction and intervention position.
+The investigation began with an incorrect prediction concerning Marie Curie's birthplace. Zeroing attention head L6H6 reversed the model's preference for "United" over "Poland", but substantially reduced the probability of both answers.
 
-The original hypothesis was therefore withdrawn. The study instead examines how frequently attention head ablation produces misleading evidence of factual improvement.
+Mean replacement produced negligible effects for L6H6, while L0H5 exhibited prompt-dependent behaviour. Further experiments revealed sensitivity to intervention position and grammatical construction.
 
-## Experimental design
+The original hypothesis was withdrawn. The study instead examines how frequently attention head ablation produces misleading evidence of factual improvement.
 
-The study uses GPT-Neo-125M and 200 CounterFact records across five factual relations, partitioned into independent reference, discovery and evaluation sets.
+## Experimental Design
+
+The study uses GPT-Neo-125M and 200 CounterFact records across five factual relations, partitioned into subject-disjoint reference, discovery and evaluation sets.
 
 | Partition | Facts | Heads | Interventions |
 |---|---:|---:|---:|
 | Reference | 50 | 144 | — |
 | Discovery | 50 | 144 | 57,600 |
 | Held-out evaluation | 100 | 26 | 20,800 |
-| Total | 200 | | 78,400 |
+| **Total** | **200** | | **78,400** |
 
-Each discovery and evaluation fact has two prompt formulations. The primary rate analysis uses the original prompts only, comprising 28,800 discovery and 10,400 held-out interventions (39,200 total). Median KL and ranking correlations reported here also use primary prompts.
+Each discovery and evaluation fact has two prompt formulations. The primary rate analysis uses the original prompts only, comprising 28,800 discovery and 10,400 held-out interventions. Median KL divergence and ranking correlations reported here also use primary prompts.
 
-Four intervention conditions independently vary the replacement value and intervention position:
+Four intervention conditions independently vary replacement value and intervention position:
 
-- Zero replacement at all token positions.
-- Zero replacement at the final token position.
-- Reference-mean replacement at all token positions.
-- Reference-mean replacement at the final token position.
+| Condition | Replacement | Position |
+|---|---|---|
+| Zero all | Zero | All tokens |
+| Zero final | Zero | Final token |
+| Mean all | Reference mean | All tokens |
+| Mean final | Reference mean | Final token |
 
 Thirteen heads are selected from the union of the five highest mean-score effects per intervention condition. Held-out evaluation compares these heads with thirteen control heads.
 
-## Discovery results
+## Discovery Results
 
 | Intervention | Discordance | Correction | Degradation | Median KL |
 |---|---:|---:|---:|---:|
-| Zero, all positions | 35.05% | 0.325% | 24.77% | 0.01095 |
-| Zero, final position | 32.36% | 0.251% | 16.67% | 0.00490 |
-| Mean, all positions | 30.82% | 0.148% | 15.74% | 0.00451 |
-| Mean, final position | 19.55% | 0.015% | 4.63% | 0.00104 |
+| Zero all | 35.05% | 0.325% | 24.77% | 0.01095 |
+| Zero final | 32.36% | 0.251% | 16.67% | 0.00490 |
+| Mean all | 30.82% | 0.148% | 15.74% | 0.00451 |
+| Mean final | 19.55% | 0.015% | 4.63% | 0.00104 |
 
-Between 19.55% and 35.05% of favourable contrastive changes coincide with a reduction in correct-token probability.
+Between 19.55% and 35.05% of qualifying contrastive improvements coincide with declining correct-token probability.
 
 All-position zero ablation produces the greatest median distributional disruption. Head rankings also depend on intervention design: Spearman correlation between all-position zero and final-position mean ablation is 0.169.
 
-## Held-out evaluation
+## Held-out Evaluation
 
 The discrepancy between relative and absolute factual improvement persists on independent factual records.
 
@@ -53,33 +65,33 @@ The discrepancy between relative and absolute factual improvement persists on in
 
 | Intervention | Discovery | Selected heads | Control heads |
 |---|---:|---:|---:|
-| Zero, all positions | 35.05% | 30.39% | 34.93% |
-| Zero, final position | 32.36% | 29.76% | 31.70% |
-| Mean, all positions | 30.82% | 28.25% | 26.05% |
-| Mean, final position | 19.55% | 28.15% | 7.00% |
+| Zero all | 35.05% | 30.39% | 34.93% |
+| Zero final | 32.36% | 29.76% | 31.70% |
+| Mean all | 30.82% | 28.25% | 26.05% |
+| Mean final | 19.55% | 28.15% | 7.00% |
 
-Final-position mean ablation produces substantially lower discordance among control heads than selected heads. Its lower aggregate discovery rate does not establish uniformly reliable attribution.
+Final-position mean ablation produces lower discordance among control heads than selected heads. Its lower aggregate discovery rate does not establish uniformly reliable attribution.
 
-### Factual correction and degradation
+### Factual Correction and Degradation
 
 | Intervention | Selected correction | Selected degradation | Control correction | Control degradation |
 |---|---:|---:|---:|---:|
-| Zero, all positions | 1.69% | 16.24% | 0.76% | 25.64% |
-| Zero, final position | 1.44% | 9.40% | 0.25% | 12.82% |
-| Mean, all positions | 1.10% | 7.69% | 0.76% | 16.24% |
-| Mean, final position | 0.59% | 0.00% | 0.08% | 0.85% |
+| Zero all | 1.69% | 16.24% | 0.76% | 25.64% |
+| Zero final | 1.44% | 9.40% | 0.25% | 12.82% |
+| Mean all | 1.10% | 7.69% | 0.76% | 16.24% |
+| Mean final | 0.59% | 0.00% | 0.08% | 0.85% |
 
-Actual top-1 factual correction remains uncommon. Correction and degradation are conditional on different baseline populations and should not be interpreted as directly interchangeable rates.
+Top-1 factual correction remains uncommon. Correction and degradation are conditional on different baseline populations and are not directly interchangeable.
 
 ## Findings
 
 - Contrastive logit improvement is insufficient evidence of improved factual recall.
 - The discrepancy persists across intervention conditions and held-out factual records.
-- Zero replacement produces greater median distributional disruption than position-matched mean replacement.
+- Zero replacement produces greater median distributional disruption than position-matched mean replacement in discovery.
 - Mean replacement reduces disruption but does not consistently eliminate misleading attribution.
 - Attention head importance depends on intervention design.
 
-The results support evaluating causal interventions through complementary metrics rather than relying exclusively on contrastive logit differences. They do not establish a hallucination-specific attention head or a complete factual recall circuit.
+The findings support evaluating causal interventions through complementary metrics rather than relying exclusively on contrastive logit differences. They do not establish a hallucination-specific attention head or a complete factual recall circuit.
 
 ## Methods
 
@@ -104,22 +116,16 @@ Uncertainty intervals use 1,000 fact-level bootstrap resamples to account for de
 pip install -r requirements.txt
 pytest -q
 
-# Prepare factual records
 python src/dataset.py
 
-# Exhaustive discovery
 python src/evaluate.py --out outputs/discovery.jsonl --paraphrase
 
-# Analyse discovery and select heads
 python src/analyse.py outputs/discovery.jsonl --out outputs/discovery --select
 
-# Held-out evaluation
 python src/evaluate.py --split evaluation --heads outputs/discovery/heads.json --out outputs/evaluation.jsonl --paraphrase
 
-# Analyse held-out results
 python src/analyse.py outputs/evaluation.jsonl --out outputs/evaluation
 
-# Generate figures with shared scales
 python src/visualise.py outputs/discovery outputs/evaluation
 ```
 
@@ -128,7 +134,7 @@ Figure generation uses the non-interactive Matplotlib Agg backend.
 ## Repository
 
 ```text
-interpreting-transformer-hallucinations/
+attention-ablation-reliability/
 ├── src/
 │   ├── dataset.py
 │   ├── evaluate.py
@@ -142,6 +148,7 @@ interpreting-transformer-hallucinations/
 │   └── marie_curie/
 ├── notebooks/
 ├── tests/
+├── data/
 ├── outputs/
 │   ├── discovery/
 │   └── evaluation/
@@ -156,7 +163,7 @@ interpreting-transformer-hallucinations/
 
 The original Marie Curie investigation is retained separately to document the progression from the exploratory hypothesis to the systematic study.
 
-Published summary statistics, head effects, ranking correlations and scientific figures are retained in the repository. The exact dataset manifest (`data/facts.json`) and compressed observations (`outputs/*/observations.csv.gz`) should also be tracked for reproducibility. Raw JSONL logs and uncompressed observations are excluded.
+Published summary statistics, head effects, ranking correlations and scientific figures accompany the experimental pipeline. Raw JSONL logs and uncompressed observations are excluded from version control.
 
 ## Limitations
 
@@ -170,9 +177,9 @@ Published summary statistics, head effects, ranking correlations and scientific 
 
 ## References
 
-- Meng, K., Bau, D., Andonian, A., and Belinkov, Y. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262). NeurIPS.
-- Zhang, F., and Nanda, N. (2024). [Towards Best Practices of Activation Patching in Language Models: Metrics and Methods](https://arxiv.org/abs/2309.16042). ICLR.
-- Heimersheim, S., and Nanda, N. (2024). [How to Use and Interpret Activation Patching](https://arxiv.org/abs/2404.15255). arXiv.
-- Wang, K. R., et al. (2023). [Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small](https://arxiv.org/abs/2211.00593). ICLR.
-- Jain, S., and Wallace, B. C. (2019). [Attention is not Explanation](https://arxiv.org/abs/1902.10186). NAACL.
-- Sundararajan, M., Taly, A., and Yan, Q. (2017). [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365). ICML.
+- Meng et al. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262). NeurIPS.
+- Zhang and Nanda (2024). [Towards Best Practices of Activation Patching in Language Models: Metrics and Methods](https://arxiv.org/abs/2309.16042). ICLR.
+- Heimersheim and Nanda (2024). [How to Use and Interpret Activation Patching](https://arxiv.org/abs/2404.15255). arXiv.
+- Wang et al. (2023). [Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small](https://arxiv.org/abs/2211.00593). ICLR.
+- Jain and Wallace (2019). [Attention is not Explanation](https://arxiv.org/abs/1902.10186). NAACL.
+- Sundararajan et al. (2017). [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365). ICML.
