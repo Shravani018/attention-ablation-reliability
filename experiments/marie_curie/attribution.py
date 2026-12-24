@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import contextmanager
 from pathlib import Path
 
 import torch
@@ -62,34 +63,48 @@ def attention_rollout(attentions):
     return rollout[-1].tolist()
 
 
-@torch.no_grad()
-def ablated_metric(model, input_ids, target, foil, heads):
-    """Return the logit difference with the given (layer, head) outputs set to zero."""
+@contextmanager
+def replaced_heads(model, heads, values=None, last_only=False):
+    """Overwrite the outputs of (layer, head) pairs while the context is active.
+
+    Heads are zeroed unless `values` holds one concatenated head-output vector per
+    layer. With `last_only`, only the final position changes.
+    """
     head_size = model.config.hidden_size // model.config.num_heads
     by_layer = {}
     for layer, head in heads:
         by_layer.setdefault(layer, []).append(head)
 
-    def make_hook(indices):
+    def make_hook(layer, indices):
         def hook(module, args):
             hidden = args[0].clone()
+            position = -1 if last_only else slice(None)
             for head in indices:
-                hidden[..., head * head_size : (head + 1) * head_size] = 0
+                part = slice(head * head_size, (head + 1) * head_size)
+                new = 0 if values is None else values[layer][part]
+                hidden[:, position, part] = new
             return (hidden,)
 
         return hook
 
     handles = [
         model.transformer.h[layer].attn.attention.out_proj.register_forward_pre_hook(
-            make_hook(indices)
+            make_hook(layer, indices)
         )
         for layer, indices in by_layer.items()
     ]
     try:
-        return logit_diff(model(input_ids).logits, target, foil).item()
+        yield
     finally:
         for handle in handles:
             handle.remove()
+
+
+@torch.no_grad()
+def ablated_metric(model, input_ids, target, foil, heads):
+    """Return the logit difference with the given (layer, head) outputs set to zero."""
+    with replaced_heads(model, heads):
+        return logit_diff(model(input_ids).logits, target, foil).item()
 
 
 def head_effects(model, input_ids, target, foil):

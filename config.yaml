@@ -1,8 +1,8 @@
-
 model:
   name: "EleutherAI/gpt-neo-125M"
   trust_remote_code: false
-  torch_dtype: "float32"      
+  torch_dtype: "float32"
+
 inference:
   max_new_tokens: 40
   do_sample: false
@@ -15,7 +15,7 @@ analysis:
   top_n_heads: 5
 
 attribution:
-  # the first context is the main case and the others are paraphrases
+  # The first context is the main case; the others are paraphrases.
   contexts:
     - "Marie Curie was a physicist who discovered radium. She was born in the"
     - "Marie Curie, who discovered radium, was born in the"
@@ -26,3 +26,44 @@ attribution:
   top_k: 10
   random_trials: 100
   seed: 42
+
+followups:
+  head: [6, 6]
+
+  # Prompts without "the", allowing country or city names.
+  article_free:
+    - context: "Marie Curie was born in"
+      target: " Paris"
+      foil: " Warsaw"
+    - context: "Marie Curie was born in"
+      target: " France"
+      foil: " Poland"
+    - context: "Marie Curie was a physicist who discovered radium. She was born in"
+      target: " France"
+      foil: " Poland"
+    - context: "The physicist Marie Curie was born in"
+      target: " France"
+      foil: " Poland"
+
+  people:
+    - ["Albert Einstein", " Germany"]
+    - ["Charles Darwin", " England"]
+    - ["Galileo Galilei", " Italy"]
+    - ["Niels Bohr", " Denmark"]
+    - ["Louis Pasteur", " France"]
+    - ["Enrico Fermi", " Italy"]
+    - ["Dmitri Mendeleev", " Russia"]
+    - ["Erwin Schrodinger", " Austria"]
+
+  template: "The scientist {name} was born in the"
+
+  # Candidate answers for each person.
+  candidates:
+    - " United"
+    - " Netherlands"
+    - " France"
+    - " Germany"
+    - " England"
+    - " Italy"
+    - " Russia"
+    - " Poland"

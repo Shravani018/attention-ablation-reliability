@@ -1,215 +1,179 @@
-# 🧩 Interpreting Transformer Hallucinations
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Model-GPT--Neo--125M-blue" alt="Model">
-  <img src="https://img.shields.io/badge/Focus-Transformer%20Interpretability-pink" alt="Focus">
-  <img src="https://img.shields.io/badge/Analysis-Attention%20%7C%20Geometry%20%7C%20Attribution-navy" alt="Analysis">
-  <img src="https://img.shields.io/badge/Architecture-12%20Layers%20%C3%97%2012%20Heads-purple" alt="Architecture">
-</p>
+# When Does Attention Head Ablation Mislead Factual Attribution?
 
-An exploration of how GPT-Neo-125M generates factual hallucinations, tracing the pathway from input tokens through attention mechanisms to incorrect outputs.
+An empirical investigation of intervention reliability in GPT-Neo-125M using CounterFact. The study examines whether improvements in contrastive logits reflect better factual recall or disruption of next-token prediction.
 
----
+[Research report](https://shravani018.github.io/interpreting-transformer-hallucinations/)
 
-### Main Results
+## Motivation
 
-| Finding | Evidence |
-|---------|----------|
-| **Sparse Computation** | Attribution is highly concentrated in ~10 heads, with the remaining heads contributing minimally |
-| **Circuit Structure** | L0_H2 (encoding) → L6_H4 (aggregation) → L11_H4 (output) |
-| **Attention vs Causation** | Model looks at "Marie" (36%) but period/who cause output (52%) |
-| **Geometric Stability** | Layers 2–11 share 0.86–1.00 similarity |
-| **First-Token Hubs** | Layers 6–10 aggregate 79–85% attention on first token |
+The investigation began with an incorrect prediction concerning Marie Curie's birthplace. Zeroing attention head L6H6 reversed the model's preference for "United" over "Poland", but substantially reduced the probability of both answers. Mean replacement produced negligible effects, while further experiments revealed sensitivity to prompt construction and intervention position.
 
----
+The original hypothesis was therefore withdrawn. The study instead examines how frequently attention head ablation produces misleading evidence of factual improvement.
 
-### Notebooks
+## Experimental design
 
-#### 01: Model Internals
+The study uses GPT-Neo-125M and 200 CounterFact records across five factual relations, partitioned into independent reference, discovery and evaluation sets.
 
-Establishes the foundation for transformer analysis.
+| Partition | Facts | Heads | Interventions |
+|---|---:|---:|---:|
+| Reference | 50 | 144 | — |
+| Discovery | 50 | 144 | 57,600 |
+| Held-out evaluation | 100 | 26 | 20,800 |
+| Total | 200 | | 78,400 |
 
-- Loads GPT-Neo-125M with attention and hidden state tracking
-- Generates text: "Marie Curie was born in the United States..."
-- Confirms capture of 40 generation steps across 12 layers
-- Validates tensor shapes and data extraction
+Each discovery and evaluation fact has two prompt formulations. The primary rate analysis uses the original prompts only, comprising 28,800 discovery and 10,400 held-out interventions.
 
-**Key Stats**: 125M parameters, 12 layers, 768 hidden dimensions, 15 input → 40 generated tokens
+Four intervention conditions independently vary the replacement value and intervention position:
 
----
+- Zero replacement at all token positions.
+- Zero replacement at the final token position.
+- Reference-mean replacement at all token positions.
+- Reference-mean replacement at the final token position.
 
-#### 02: Attention Pattern Analysis
+Thirteen heads are selected from the union of the five highest mean-score effects per intervention condition. Held-out evaluation compares these heads with thirteen control heads.
 
-Classifies all 144 attention heads by specialization.
+## Discovery results
 
-- Computes entropy, previous-token attention, and first-token attention per head
-- Identifies layer-wise computational strategy evolution
-- Visualizes attention patterns with heatmaps
+| Intervention | Discordance | Correction | Degradation | Median KL |
+|---|---:|---:|---:|---:|
+| Zero, all positions | 35.05% | 0.325% | 24.77% | 0.01095 |
+| Zero, final position | 32.36% | 0.251% | 16.67% | 0.00490 |
+| Mean, all positions | 30.82% | 0.148% | 15.74% | 0.00451 |
+| Mean, final position | 19.55% | 0.015% | 4.63% | 0.00104 |
 
-**Key Findings**:
-- 55 heads show strong first-token attention (>0.5)
-- 52 heads are highly focused (entropy <0.3)
-- Layer 5: Peak previous-token attention (~0.39) for sequential pattern detection
-- Layers 6–10: Dominant first-token hubs (0.79–0.85) for global aggregation
-- Strategy progression: Broad context → Sequential → Global → Sharp output
+Between 19.55% and 35.05% of favourable contrastive changes coincide with a reduction in correct-token probability.
 
----
+All-position zero ablation produces the greatest median distributional disruption. Head rankings also depend on intervention design: Spearman correlation between all-position zero and final-position mean ablation is 0.169.
 
-#### 03: Hidden State Trajectory Analysis
+## Held-out evaluation
 
-Tracks token representation evolution across layers.
+The discrepancy between relative and absolute factual improvement persists on independent factual records.
 
-- Extracts hidden states for all tokens across 13 layers
-- Computes L2 norms, cosine similarity, and Euclidean distances
-- Analyzes layer-to-layer similarity matrices
+### Discordance
 
-**Key Findings**:
-- Layer 0: Isolated (0.00–0.03 similarity) - raw embeddings
-- Layers 2–11: High similarity (0.86–1.00) - stable processing regime
-- Layer 12: Isolated (0.12–0.19) - output projection
-- Norm spikes: First token reaches ~10k at Layers 6–8 (aggregation phase)
-- Geometric stability: Cosine similarity ~1.0 through middle layers
+| Intervention | Discovery | Selected heads | Control heads |
+|---|---:|---:|---:|
+| Zero, all positions | 35.05% | 30.39% | 34.93% |
+| Zero, final position | 32.36% | 29.76% | 31.70% |
+| Mean, all positions | 30.82% | 28.25% | 26.05% |
+| Mean, final position | 19.55% | 28.15% | 7.00% |
 
----
+Final-position mean ablation produces substantially lower discordance among control heads than selected heads. Its lower aggregate discovery rate does not establish uniformly reliable attribution.
 
-#### 04: Attribution Analysis
+### Factual correction and degradation
 
-Identifies causal drivers of hallucination by comparing three attribution methods:
+| Intervention | Selected correction | Selected degradation | Control correction | Control degradation |
+|---|---:|---:|---:|---:|
+| Zero, all positions | 1.69% | 16.24% | 0.76% | 25.64% |
+| Zero, final position | 1.44% | 9.40% | 0.25% | 12.82% |
+| Mean, all positions | 1.10% | 7.69% | 0.76% | 16.24% |
+| Mean, final position | 0.59% | 0.00% | 0.08% | 0.85% |
 
-1. Raw Attention (baseline)
-2. Attention Rollout (accumulated flow)
-3. Integrated Gradients (gradient-based causation)
+Actual top-1 factual correction remains uncommon. Correction and degradation are conditional on different baseline populations and should not be interpreted as directly interchangeable rates.
 
-**Key Findings**:
-- Target token: "United" (position 16)
-- Raw attention focuses on "Marie" (36%), "in" (24%)
-- Integrated Gradients reveals period "." (29%) and "who" (23%) actually cause the output
-- Top heads: L11_H4 (score=1.0), L0_H2 (0.99), L6_H4 (0.99)
-- Divergence proves attention shows where the model looks, not what causes the output
+## Findings
 
-**Output**: Saves `04_attribution_data.json` for visualization
+- Contrastive logit improvement is insufficient evidence of improved factual recall.
+- The discrepancy persists across intervention conditions and held-out factual records.
+- Zero replacement produces greater median distributional disruption than position-matched mean replacement.
+- Mean replacement reduces disruption but does not consistently eliminate misleading attribution.
+- Attention head importance depends on intervention design.
 
----
+The results support evaluating causal interventions through complementary metrics rather than relying exclusively on contrastive logit differences. They do not establish a hallucination-specific attention head or a complete factual recall circuit.
 
-#### [05:Visualizations](https://shravani018.github.io/interpreting-transformer-hallucinations/)
+## Methods
 
-Creates three interactive visualizations using attribution data.
+The contrastive score is the correct-token logit minus the foil-token logit. Intervention effects are measured relative to the unmodified model.
 
-**Sankey Flow Diagram**
-- Traces input tokens → attention heads → output
-- Shows "." and "who" flowing through L0_H2 → L6_H4 → L11_H4
-- Interactive HTML with hover tooltips
+Discordance is the proportion of interventions with contrastive improvement greater than 0.1 logits for which correct-token probability decreases by more than 0.000001.
 
-**Head Attribution Heatmap**
-- 12×12 matrix of all attention heads
-- Reveals three hotspots: Layer 0, Layer 6, Layer 11
-- Confirms 93% of heads contribute minimally
+Evaluation additionally tracks:
 
-**3D Circuit Graph**
-- Network visualization positioned by (layer, head, attribution score)
-- Shows vertical stratification of important heads
-- Interactive 3D rotation
+- Absolute correct-token probability and rank.
+- Top-1 factual correction and degradation.
+- KL divergence from the baseline next-token distribution.
+- Spearman correlation between intervention-specific head rankings.
 
-**Outputs**: `05_sankey_flow.html`, `05_head_heatmap.html`, `05_circuit_graph.html`
+Correction and degradation are conditional on incorrect and correct baseline top-1 predictions, respectively. All reported rates describe intervention outcomes rather than percentages of facts.
 
----
+Uncertainty intervals use 1,000 fact-level bootstrap resamples to account for dependence between interventions on the same factual record.
 
-### Key Insights
+## Reproduce
 
-#### 1. Hallucination follows a sparse, structured circuit in GPT-Neo-125M
+```bash
+pip install -r requirements.txt
+pytest -q
 
-The model generates "United States" through a specific pathway:
-- **Input**: Period "." and "who" signal biographical context
-- **Encoding (L0_H2)**: Structural cues encoded in early layer
-- **Aggregation (L6_H4)**: First-token hub consolidates pattern onto "Marie"
-- **Output (L11_H4)**: Pattern triggers nationality retrieval from training data
-- **Result**: Wrong nationality generated
+# Prepare factual records
+python src/dataset.py
 
-#### 2. Attention misleads
+# Exhaustive discovery
+python src/evaluate.py --out outputs/discovery.jsonl --paraphrase
 
-Raw attention suggests "Marie" drives the output (36%). Integrated Gradients reveals grammatical structure - period and relative clause - causes 52% of the output. What a model attends to does not equal what causes its outputs.
+# Analyse discovery and select heads
+python src/analyse.py outputs/discovery.jsonl --out outputs/discovery --select
 
-#### 3. Sparse circuits dominate
+# Held-out evaluation
+python src/evaluate.py --split evaluation --heads outputs/discovery/heads.json --out outputs/evaluation.jsonl --paraphrase
 
-Attribution is highly concentrated in approximately 10 heads (7%), with the remaining 93% contributing marginally. This suggests targeted interventions like ablating L11_H4 could correct errors without retraining.
+# Analyse held-out results
+python src/analyse.py outputs/evaluation.jsonl --out outputs/evaluation
 
-#### 4. Structural tokens contribute more to the output than semantic tokens
-
-Sentence structure (punctuation, clauses) drives factual errors more reliably than semantic content. This suggests the error may arise from internal circuit structure rather than simple lack of factual exposure.
-
-#### 5. Stable geometry enables error propagation
-
-Layers 2–11 share stable geometry (0.86–1.00 similarity), acting as a highway for structural signals to flow from input through middle layers to output. The hallucination leverages this stability.
-
----
-
-### Methodology
-
-#### Analysis Pipeline
-
-```
-Input: "Marie Curie was a physicist who discovered radium."
-         ↓
-[01] Model Internals    → attention + hidden states captured
-         ↓
-[02] Attention Analysis → first-token hubs in L6–10
-         ↓
-[03] Geometry Analysis  → stable manifold in L2–11
-         ↓
-[04] Attribution        → "." and "who" cause "United"
-         ↓
-[05] Visualization      → L0_H2 → L6_H4 → L11_H4 circuit
-         ↓
-Output: "...born in the United States..."
+# Generate figures with shared scales
+python src/visualise.py outputs/discovery outputs/evaluation
 ```
 
-#### Attribution Methods
+Figure generation uses the non-interactive Matplotlib Agg backend.
 
-**Raw Attention** - Baseline showing where the model attends.
+## Repository
 
-**Attention Rollout** - Accumulated attention with residual connections across layers.
+```text
+interpreting-transformer-hallucinations/
+├── src/
+│   ├── dataset.py
+│   ├── evaluate.py
+│   ├── metrics.py
+│   ├── analyse.py
+│   ├── visualise.py
+│   ├── model_internals.py
+│   ├── attention_patterns.py
+│   └── hidden_states.py
+├── experiments/
+│   └── marie_curie/
+├── notebooks/
+├── tests/
+├── outputs/
+│   ├── discovery/
+│   └── evaluation/
+├── docs/
+│   └── index.html
+├── config.yaml
+├── requirements.txt
+├── pytest.ini
+├── .gitignore
+└── README.md
+```
 
-**Integrated Gradients** - Gradient of output with respect to input, integrated along an interpolation path (50 steps). Based on [Sundararajan et al., ICML 2017](https://arxiv.org/abs/1703.01365).
+The original Marie Curie investigation is retained separately to document the progression from the exploratory hypothesis to the systematic study.
 
-#### Metrics
+Published summary statistics, head effects, ranking correlations and scientific figures are retained in the repository. Raw intervention logs and generated datasets are excluded.
 
-- **Entropy**: Shannon entropy of attention distribution (normalized)
-- **Cosine Similarity**: Angular distance between hidden state vectors
-- **L2 Norm**: Magnitude of token representations
-- **Euclidean Distance**: Layer-to-layer representation shift
-- **Spearman Correlation**: Rank agreement between attribution methods
+## Limitations
 
----
+- The investigation covers one small language model and a limited sample of factual associations.
+- Few primary prompts have correct baseline top-1 predictions, limiting the reliability of degradation estimates.
+- Discovery and held-out evaluation use different sets of heads. Aggregate differences cannot isolate dataset generalisation effects.
+- Bootstrap intervals account for fact-level dependence but not all uncertainty arising from head selection and control sampling.
+- Dedicated paraphrase stability analysis and threshold sensitivity analysis remain outside the reported scope.
+- Mean replacement is an artificial intervention and is not guaranteed to preserve natural computation.
+- No activation or path patching is performed to establish a complete causal circuit.
 
-### Model Architecture
+## References
 
-| Property | Value |
-|----------|-------|
-| Base | EleutherAI/gpt-neo-125M |
-| Type | Autoregressive transformer |
-| Layers | 12 |
-| Heads per layer | 12 (144 total) |
-| Hidden dimensions | 768 |
-| Parameters | 125,198,592 |
-| Vocabulary | 50,257 tokens |
-| Max context | 2048 tokens |
-
----
-
-### Limitations
-
-- Single-case analysis (one hallucination)
-- No head ablation or intervention experiments
-- Small model (125M parameters)
-
-This is a mechanistic case study, not a universal theory of hallucination.
-
----
-
-### References
-
-- [Quantifying Attention Flow in Transformers](https://arxiv.org/abs/2005.00928) - Abnar & Zuidema, ACL 2020. Attention rollout methodology.
-- [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) - Olsson et al., Anthropic 2022. Circuit discovery in transformers.
-- [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365) - Sundararajan et al., ICML 2017. Integrated Gradients method.
-- [Attention is not Explanation](https://arxiv.org/abs/1902.10186) - Jain & Wallace, 2019. Attention vs causation.
-- [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/abs/2012.14913) - Geva et al., 2021. Middle layer representations.
+- Meng, K., Bau, D., Andonian, A., and Belinkov, Y. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262). NeurIPS.
+- Zhang, F., and Nanda, N. (2024). [Towards Best Practices of Activation Patching in Language Models: Metrics and Methods](https://arxiv.org/abs/2309.16042). ICLR.
+- Heimersheim, S., and Nanda, N. (2024). [How to Use and Interpret Activation Patching](https://arxiv.org/abs/2404.15255). arXiv.
+- Wang, K. R., et al. (2023). [Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small](https://arxiv.org/abs/2211.00593). ICLR.
+- Jain, S., and Wallace, B. C. (2019). [Attention is not Explanation](https://arxiv.org/abs/1902.10186). NAACL.
+- Sundararajan, M., Taly, A., and Yan, Q. (2017). [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365). ICML.

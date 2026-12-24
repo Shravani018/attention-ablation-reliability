@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local model caches and weights
+.cache/
+models/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+
+# Generated datasets
+/data/
+
+# Raw experimental outputs
+/outputs/*.jsonl
+/outputs/**/observations.csv
+/outputs/head_validation.json
+
+# Temporary exports
+/research_results.zip
+*.tmp
+*.log
+
+# Published analysis and scientific figures remain tracked
+!/outputs/discovery/
+!/outputs/evaluation/
+!/outputs/discovery/summary.csv
+!/outputs/discovery/head_effects.csv
+!/outputs/discovery/agreement.csv
+!/outputs/discovery/heads.json
+!/outputs/discovery/*.svg
+!/outputs/evaluation/summary.csv
+!/outputs/evaluation/head_effects.csv
+!/outputs/evaluation/agreement.csv
+!/outputs/evaluation/*.svg

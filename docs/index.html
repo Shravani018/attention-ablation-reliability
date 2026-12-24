@@ -1,342 +1,509 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interpreting Transformer Hallucinations</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --bg-soft: rgba(15, 23, 42, 0.72);
-      --panel: rgba(17, 24, 39, 0.82);
-      --panel-border: rgba(148, 163, 184, 0.16);
-      --text: #e5eefc;
-      --muted: #9aa7bd;
-      --accent: #7cdbff;
-      --accent-2: #7c8cff;
-      --success: #34d399;
-      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
-      --radius: 20px;
-      --radius-sm: 14px;
-      --max: 1180px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-```
+<title>When Attention Head Ablation Misleads Factual Attribution</title>
+
+<meta name="description" content="An empirical investigation of factual attribution and attention head ablation in GPT-Neo-125M.">
+
+<script>
+try {
+  const theme = localStorage.getItem("research-theme");
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+  }
+} catch {}
+</script>
+
+<style>
+:root {
+  color-scheme: light;
+
+  --paper: #F8F7F0;
+  --surface: #EEEBDD;
+  --ink: #22231F;
+  --muted: #55564D;
+  --rule: #DAD7C9;
+
+  --accent: #263477;
+  --indigo: #263477;
+  --iris: #8071C4;
+  --cerulean: #8EA8C4;
+  --lavender: #B4A9DE;
+
+  --withdrawn: #943D47;
+  --supported: #32644F;
+
+  --serif: Charter, "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --paper: #171816;
+    --surface: #21221F;
+    --ink: #F2F0E7;
+    --muted: #BDBDB4;
+    --rule: #41413B;
+
+    --accent: #B4A9DE;
+    --indigo: #A0B1E4;
+    --iris: #9B87D4;
+    --cerulean: #7195B8;
+    --lavender: #C4B8E8;
+
+    --withdrawn: #E5A0A8;
+    --supported: #9BC5AF;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #171816;
+  --surface: #21221F;
+  --ink: #F2F0E7;
+  --muted: #BDBDB4;
+  --rule: #41413B;
+
+  --accent: #B4A9DE;
+  --indigo: #A0B1E4;
+  --iris: #9B87D4;
+  --cerulean: #7195B8;
+  --lavender: #C4B8E8;
+
+  --withdrawn: #E5A0A8;
+  --supported: #9BC5AF;
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(124, 219, 255, 0.12), transparent 28%),
-    radial-gradient(circle at top right, rgba(124, 140, 255, 0.14), transparent 30%),
-    linear-gradient(180deg, #07111f 0%, #0b1020 55%, #090d18 100%);
-  min-height: 100vh;
-  line-height: 1.6;
-  padding: 28px 18px 40px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.7 var(--serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.page {
-  max-width: var(--max);
+main {
+  max-width: 800px;
   margin: 0 auto;
+  padding: 40px 30px 80px;
 }
 
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(17, 24, 39, 0.62));
-  border: 1px solid var(--panel-border);
-  border-radius: 28px;
-  box-shadow: var(--shadow);
-  padding: 34px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: auto -10% -35% auto;
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(124, 219, 255, 0.18), transparent 65%);
-  pointer-events: none;
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
-.eyebrow {
-  display: inline-flex;
+button {
+  font: 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #b8c7e3;
-  background: rgba(124, 140, 255, 0.12);
-  border: 1px solid rgba(124, 140, 255, 0.2);
-  padding: 8px 12px;
-  border-radius: 999px;
-  margin-bottom: 18px;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--muted);
+  font: 13px/1.5 var(--sans);
 }
 
-.eyebrow .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 6px rgba(124, 219, 255, 0.08);
-  flex: 0 0 auto;
+.theme-toggle {
+  border: 0;
+  background: transparent;
+  padding: 6px 0 6px 12px;
 }
 
 h1 {
-  margin: 0;
-  font-size: clamp(2rem, 3.8vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  margin: 44px 0 20px;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.subtitle {
-  margin: 16px 0 0;
-  max-width: 72ch;
+h2 {
+  margin: 52px 0 16px;
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+.standfirst {
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+.meta,
+figcaption,
+footer {
   color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  font: 13px/1.6 var(--sans);
 }
 
-.hero-meta {
+.section-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--accent);
+  font: 500 11px/1.5 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 8px 20px;
+  margin: 28px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 12px/1.6 var(--sans);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.08);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  color: #cbd5e1;
-  font-size: 0.92rem;
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Research progression */
+
+.progression {
+  margin: 30px 0;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.stage + .stage {
+  border-top: 1px solid var(--rule);
+}
+
+.stage-number {
+  padding-top: 4px;
+  color: var(--accent);
+  font: 500 12px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage strong {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.stage p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: 13px/1.6 var(--sans);
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 14px/1.55 var(--sans);
+}
+
+th,
+td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.chip strong {
-  color: var(--text);
-  font-weight: 700;
+.ledger {
+  margin: 28px 0;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
 }
 
-.section {
-  margin-top: 28px;
+.ledger tr:last-child td {
+  border-bottom: 0;
 }
 
-.section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.section-title {
-  margin: 0;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  color: #dbe7fb;
-}
-
-.section-note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.viz-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 18px;
-}
-
-.viz-card {
-  grid-column: span 4;
-  position: relative;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-  overflow: hidden;
-  min-height: 270px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.viz-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.95;
-}
-
-.viz-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(124, 219, 255, 0.35);
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.48);
-  background: rgba(17, 24, 39, 0.9);
-}
-
-.card-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  background: linear-gradient(135deg, rgba(124, 219, 255, 0.14), rgba(124, 140, 255, 0.14));
-  border: 1px solid rgba(124, 219, 255, 0.14);
-  font-size: 1.25rem;
-}
-
-.viz-card h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.2;
-  color: #eff6ff;
-}
-
-.viz-card p {
-  margin: 12px 0 0;
-  color: #afbbcf;
-  font-size: 0.98rem;
-}
-
-.insight {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(52, 211, 153, 0.08);
-  border: 1px solid rgba(52, 211, 153, 0.15);
-  color: #d8faea;
-  font-size: 0.95rem;
-}
-
-.viz-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: fit-content;
-  margin-top: 18px;
-  padding: 11px 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(35, 134, 54, 1), rgba(46, 160, 67, 1));
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
-  box-shadow: 0 10px 24px rgba(46, 160, 67, 0.2);
-}
-
-.viz-link:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
-  box-shadow: 0 12px 28px rgba(46, 160, 67, 0.28);
-}
-
-.viz-link:focus-visible,
-.back-link a:focus-visible {
-  outline: 3px solid rgba(124, 219, 255, 0.6);
-  outline-offset: 3px;
-}
-
-.back-link {
-  margin-top: 26px;
-  padding-top: 20px;
-  text-align: center;
-}
-
-.back-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #9cc9ff;
-  text-decoration: none;
+.status {
+  width: 110px;
+  white-space: nowrap;
   font-weight: 600;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(148, 163, 184, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.back-link a:hover {
-  background: rgba(124, 219, 255, 0.08);
-  border-color: rgba(124, 219, 255, 0.18);
-  transform: translateY(-1px);
+.supported {
+  color: var(--supported);
 }
 
-.footer-note {
+.withdrawn {
+  color: var(--withdrawn);
+}
+
+.open {
+  color: var(--accent);
+}
+
+/* Scientific figures */
+
+figure {
+  margin: 30px 0 36px;
+}
+
+.figure-body {
+  padding: 20px;
+  background: var(--surface);
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+figcaption {
+  margin-top: 12px;
+}
+
+.chart-title {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font: 600 14px/1.5 var(--sans);
+}
+
+.chart-subtitle {
+  margin: -10px 0 18px;
+  color: var(--muted);
+  font: 12px/1.5 var(--sans);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.panel-label {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font: 600 12px/1.5 var(--sans);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
   margin-top: 18px;
+  color: var(--muted);
+  font: 12px/1.5 var(--sans);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chart-controls button {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.chart-controls button[aria-pressed="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.chart svg text {
+  font-family: var(--sans);
+}
+
+.equation {
+  margin: 24px 0;
+  padding: 20px 12px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   text-align: center;
-  color: #8190a8;
-  font-size: 0.9rem;
+  font-size: 20px;
 }
 
-@media (max-width: 1000px) {
-  .viz-card {
-    grid-column: span 6;
+.note {
+  margin: 22px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+sup {
+  font: 11px var(--sans);
+}
+
+pre {
+  overflow-x: auto;
+  margin: 24px 0;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 12px/1.8 monospace;
+}
+
+.references {
+  padding-left: 20px;
+  font-size: 15px;
+}
+
+.references li {
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--accent);
+}
+
+footer strong {
+  color: var(--ink);
+}
+
+::selection {
+  background: #B4A9DE;
+  color: #22231F;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 26px 20px 60px;
   }
-}
 
-@media (max-width: 680px) {
   body {
-    padding: 16px 12px 28px;
+    font-size: 17px;
   }
 
-  .hero {
-    padding: 22px;
-    border-radius: 22px;
+  h1 {
+    margin-top: 36px;
   }
 
-  .viz-card {
-    grid-column: span 12;
-    min-height: auto;
-    padding: 20px;
+  h2 {
+    margin-top: 42px;
+    font-size: 23px;
   }
 
-  .section-head {
-    flex-direction: column;
-    align-items: start;
+  .standfirst {
+    font-size: 19px;
   }
 
-  .hero-meta {
-    gap: 8px;
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 
-  .chip {
-    width: 100%;
-    justify-content: center;
+  .figure-body {
+    padding: 12px;
+  }
+
+  .status {
+    width: 85px;
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 9px 6px;
   }
 }
 
@@ -344,120 +511,1830 @@ h1 {
   html {
     scroll-behavior: auto;
   }
+}
 
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
+@media print {
+  .theme-toggle,
+  nav,
+  .chart-controls {
+    display: none;
   }
 
-  .viz-card:hover,
-  .viz-link:hover,
-  .back-link a:hover {
-    transform: none;
+  figure,
+  table {
+    break-inside: avoid;
   }
 }
-```
-
-  </style>
+</style>
 </head>
+
 <body>
-  <main class="page">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="eyebrow"><span class="dot"></span> Interactive interpretability dashboard</div>
-      <h1 id="page-title">Interpreting Transformer Hallucinations</h1>
-      <p class="subtitle">
-        Explore how information moves from input tokens through attention heads to hallucinated outputs in GPT-Neo-125M.
-        The visuals below highlight the narrow circuits that appear to drive the model’s mistaken prediction.
-      </p>
+<main>
 
-```
-  <div class="hero-meta" aria-label="Key details">
-    <div class="chip"><strong>Model:</strong> GPT-Neo-125M</div>
-    <div class="chip"><strong>Focus:</strong> Hallucinated output paths</div>
-    <div class="chip"><strong>Theme:</strong> Attention head attribution</div>
-  </div>
-</section>
+<header class="masthead">
+  <span>Research note &middot; December 2026</span>
 
-<section class="section" aria-labelledby="visualizations-title">
-  <div class="section-head">
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    type="button"
+    aria-label="Change colour theme">
+    Dark mode
+  </button>
+</header>
+
+<article>
+
+<h1>When attention head ablation misleads factual attribution</h1>
+
+<p class="standfirst">
+  Removing an attention head can improve a factual attribution
+  score while making the correct answer less likely. This study
+  examines how intervention design affects mechanistic
+  interpretations of GPT-Neo-125M.
+</p>
+
+<p class="meta">
+  Mechanistic interpretability &middot;
+  CounterFact &middot;
+  78,400 interventions
+</p>
+
+<nav aria-label="Article contents">
+  <a href="#origin">Original experiment</a>
+  <a href="#methods">Methods</a>
+  <a href="#discovery">Discovery</a>
+  <a href="#evaluation">Held-out evaluation</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
+
+<div class="progression">
+
+  <div class="stage">
+    <span class="stage-number">01</span>
     <div>
-      <h2 class="section-title" id="visualizations-title">Visual explorations</h2>
-      <p class="section-note">Three linked views that reveal the same phenomenon from different angles.</p>
+      <strong>A single factual error</strong>
+      <p>
+        Investigating an incorrect prediction concerning
+        Marie Curie's birthplace.
+      </p>
     </div>
   </div>
 
-  <div class="viz-grid">
-    <article class="viz-card">
-      <div>
-        <div class="card-top">
-          <div class="icon" aria-hidden="true">🌊</div>
-          <div>
-            <h3>Sankey Flow Diagram</h3>
-            <p>
-              Traces information flow from structural tokens such as <strong>"."</strong> and <strong>"who"</strong>
-              through attention heads like <strong>L0_H2 → L6_H4 → L11_H4</strong> to the output token
-              <strong>"United"</strong>.
-            </p>
-          </div>
-        </div>
-        <div class="insight">
-          <strong>Insight:</strong> Structural cues, not semantic entity tokens, dominate causal contribution.
-        </div>
-      </div>
-      <a href="05_sankey_flow.html" class="viz-link">View Sankey →</a>
-    </article>
-
-    <article class="viz-card">
-      <div>
-        <div class="card-top">
-          <div class="icon" aria-hidden="true">🔥</div>
-          <div>
-            <h3>Head Attribution Heatmap</h3>
-            <p>
-              A 12×12 matrix of attribution scores across all 144 attention heads, showing how sparse
-              computation concentrates in a small subset of the network.
-            </p>
-          </div>
-        </div>
-        <div class="insight">
-          <strong>Insight:</strong> Dominant activity localizes to Layers 0, 6, and 11.
-        </div>
-      </div>
-      <a href="05_head_heatmap.html" class="viz-link">View Heatmap →</a>
-    </article>
-
-    <article class="viz-card">
-      <div>
-        <div class="card-top">
-          <div class="icon" aria-hidden="true">🕸️</div>
-          <div>
-            <h3>3D Circuit Graph</h3>
-            <p>
-              A network visualization of the top 20 attention heads positioned by layer, head index,
-              and attribution score, with interactive 3D rotation.
-            </p>
-          </div>
-        </div>
-        <div class="insight">
-          <strong>Insight:</strong> The hallucination propagates through a narrow vertical circuit.
-        </div>
-      </div>
-      <a href="05_circuit_graph.html" class="viz-link">View 3D Graph →</a>
-    </article>
+  <div class="stage">
+    <span class="stage-number">02</span>
+    <div>
+      <strong>A rejected explanation</strong>
+      <p>
+        L6H6 appeared responsible for the error.
+        Additional controls revealed prediction disruption.
+      </p>
+    </div>
   </div>
-</section>
 
-<div class="back-link">
-  <a href="https://github.com/Shravani018/interpreting-transformer-hallucinations" target="_blank" rel="noopener noreferrer">
-    ← Back to Repository
-  </a>
+  <div class="stage">
+    <span class="stage-number">03</span>
+    <div>
+      <strong>Systematic discovery</strong>
+      <p>
+        50 facts, 144 attention heads, four intervention
+        conditions and 57,600 evaluations.
+      </p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="stage-number">04</span>
+    <div>
+      <strong>Held-out evaluation</strong>
+      <p>
+        100 independent facts, 13 selected heads,
+        13 control heads and 20,800 evaluations.
+      </p>
+    </div>
+  </div>
+
 </div>
 
-<p class="footer-note">Built for clarity, readability, and a stronger visual hierarchy.</p>
-```
+<table class="ledger">
+  <tbody>
+    <tr>
+      <td class="status withdrawn">Withdrawn</td>
+      <td>
+        L6H6 is specifically responsible for the
+        Marie Curie factual error.
+      </td>
+    </tr>
+    <tr>
+      <td class="status supported">Supported</td>
+      <td>
+        Contrastive improvement can coincide with
+        declining correct-answer probability.
+      </td>
+    </tr>
+    <tr>
+      <td class="status supported">Supported</td>
+      <td>
+        The discrepancy persists on held-out facts.
+      </td>
+    </tr>
+    <tr>
+      <td class="status supported">Supported</td>
+      <td>
+        Zero replacement produces greater median
+        distributional disruption than mean replacement.
+      </td>
+    </tr>
+    <tr>
+      <td class="status open">Unresolved</td>
+      <td>
+        Whether a particular intervention reliably
+        isolates the underlying factual computation.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-  </main>
+<section id="origin">
+
+<h2>
+  <span class="section-label">
+    Part I &middot; Exploratory investigation
+  </span>
+  The attention head that did not explain a wrong birthplace
+</h2>
+
+<p>
+  GPT-Neo-125M completes the prompt "Marie Curie was a
+  physicist who discovered radium. She was born in the"
+  with the token "United", despite Curie having been
+  born in Warsaw.
+</p>
+
+<p>
+  The original experiment independently zero-ablated
+  each of the model's 144 attention heads. L6H6 produced
+  the largest reduction in the logit difference between
+  "United" and "Poland", moving the score from 6.46
+  to &minus;0.19.
+</p>
+
+<h3>What first looked like a result</h3>
+
+<figure>
+  <div class="figure-body">
+    <div class="chart-title">
+      Probability before and after removing L6H6
+    </div>
+    <div id="origin-chart" class="chart"></div>
+    <div class="legend">
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--indigo)"></span>
+        Full model
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--iris)"></span>
+        Zero ablation
+      </span>
+    </div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 1.</strong>
+    Both competing token probabilities decrease substantially.
+    The logarithmic scale exposes a collapse that the
+    contrastive logit difference alone does not reveal.
+  </figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th class="num">Full model</th>
+      <th class="num">L6H6 zeroed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>United</td>
+      <td class="num">10.59%</td>
+      <td class="num">0.000108%</td>
+    </tr>
+    <tr>
+      <td>Poland</td>
+      <td class="num">0.0166%</td>
+      <td class="num">0.000131%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  The contrastive preference reversed, but the correct
+  answer became less likely. The intervention disrupted
+  prediction rather than correcting the factual error.
+</p>
+
+<h3>A second way of removing heads</h3>
+
+<p>
+  Follow-up experiments compared zero replacement with
+  mean replacement, controlling for the token positions
+  at which each intervention was applied.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Head</th>
+      <th class="num">Zero all</th>
+      <th class="num">Zero final</th>
+      <th class="num">Mean final</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>L6H6</td>
+      <td class="num">6.65</td>
+      <td class="num">8.05</td>
+      <td class="num">0.01</td>
+    </tr>
+    <tr>
+      <td>L0H5</td>
+      <td class="num">3.82</td>
+      <td class="num">&minus;0.06</td>
+      <td class="num">2.65</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta">
+  Reduction in the incorrect-minus-correct logit
+  difference for the original prompt.
+</p>
+
+<p>
+  L6H6's large zero-ablation effect did not persist
+  under mean replacement. L0H5's effects varied across
+  prompt constructions. Neither head could be established
+  as a mechanism specific to the factual error.
+</p>
+
+<p>
+  The original prompt also contained a grammatical
+  confound: "United" can follow "the", whereas "Poland"
+  cannot naturally do so.
+</p>
+
+<p>
+  Integrated Gradients was attempted during the exploratory
+  investigation but failed its completeness check.
+  Its attribution results are excluded.
+</p>
+
+<p>
+  These failures motivated a different research question:
+  how often does an apparently favourable ablation score
+  misrepresent factual improvement?
+</p>
+
+</section>
+
+<section id="methods">
+
+<h2>
+  <span class="section-label">
+    Part II &middot; Experimental design
+  </span>
+  From one error to a controlled investigation
+</h2>
+
+<p>
+  The extended investigation uses factual associations
+  from CounterFact<sup><a href="#ref-1">[1]</a></sup>,
+  retaining GPT-Neo-125M as the sole model.
+  The objective is to evaluate attribution reliability
+  rather than identify a universal hallucination mechanism.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Partition</th>
+      <th class="num">Facts</th>
+      <th class="num">Heads</th>
+      <th class="num">Interventions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Reference</td>
+      <td class="num">50</td>
+      <td class="num">144</td>
+      <td class="num">&mdash;</td>
+    </tr>
+    <tr>
+      <td>Discovery</td>
+      <td class="num">50</td>
+      <td class="num">144</td>
+      <td class="num">57,600</td>
+    </tr>
+    <tr>
+      <td>Held-out</td>
+      <td class="num">100</td>
+      <td class="num">26</td>
+      <td class="num">20,800</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Each discovery and held-out fact is evaluated using
+  two prompt formulations. The reference partition
+  supplies mean head activations.
+</p>
+
+<h3>Matched interventions</h3>
+
+<p>
+  Replacement value and intervention position are
+  varied independently. This addresses the methodological
+  concern that attribution results can depend on both
+  intervention design and evaluation metric.
+  <sup><a href="#ref-2">[2]</a></sup>
+  <sup><a href="#ref-3">[3]</a></sup>
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Condition</th>
+      <th>Replacement</th>
+      <th>Position</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Zero all</td>
+      <td>Zero</td>
+      <td>All tokens</td>
+    </tr>
+    <tr>
+      <td>Zero final</td>
+      <td>Zero</td>
+      <td>Final token</td>
+    </tr>
+    <tr>
+      <td>Mean all</td>
+      <td>Reference mean</td>
+      <td>All tokens</td>
+    </tr>
+    <tr>
+      <td>Mean final</td>
+      <td>Reference mean</td>
+      <td>Final token</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Measuring factual improvement</h3>
+
+<p>
+  The systematic investigation defines factual preference
+  as the correct-answer logit minus the incorrect-answer
+  logit. This reverses the sign convention used in the
+  exploratory Marie Curie experiment.
+</p>
+
+<div class="equation">
+  s = z<sub>correct</sub> &minus; z<sub>incorrect</sub>
+  <br>
+  &Delta;s = s<sub>intervention</sub> &minus; s<sub>baseline</sub>
+</div>
+
+<p>
+  Positive changes indicate an improvement in relative
+  preference. They do not necessarily imply that the
+  correct answer has become more probable.
+</p>
+
+<div class="equation">
+  &Delta;s &gt; 0
+  &nbsp; and &nbsp;
+  &Delta;p<sub>correct</sub> &lt; 0
+</div>
+
+<p>
+  An intervention satisfying both conditions is classified
+  as discordant. The discordance rate is the proportion
+  of contrastive improvements for which correct-answer
+  probability decreases.
+</p>
+
+<p>
+  Complementary measurements include absolute probability,
+  token rank, top-1 correction, top-1 degradation and
+  KL divergence from the original output distribution.
+</p>
+
+</section>
+
+<section id="discovery">
+
+<h2>
+  <span class="section-label">
+    Part III &middot; Discovery results
+  </span>
+  When improvement is misleading
+</h2>
+
+<p>
+  Across 57,600 interventions, discordance occurs under
+  every ablation condition. Between 19.55% and 35.05%
+  of favourable contrastive changes coincide with a
+  reduction in correct-answer probability.
+</p>
+
+<figure>
+  <div class="figure-body">
+    <div class="chart-title">
+      Discordance rate by intervention
+    </div>
+    <div id="discovery-chart" class="chart"></div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 2.</strong>
+    Discovery discordance rates and fact-level bootstrap
+    intervals. The denominator consists only of interventions
+    that improve the contrastive score.
+  </figcaption>
+</figure>
+
+<p>
+  Final-position mean ablation produces the lowest
+  observed discovery discordance rate. Nevertheless,
+  approximately one in five favourable contrastive
+  changes remains discordant.
+</p>
+
+<h3>Distributional disruption</h3>
+
+<p>
+  KL divergence measures changes to the complete
+  next-token distribution. It helps distinguish
+  substantial changes in prediction behaviour from
+  relatively local changes in answer preference.
+</p>
+
+<figure>
+  <div class="figure-body">
+    <div class="chart-title">
+      Median KL divergence
+    </div>
+    <div class="chart-subtitle">
+      Discovery and held-out groups
+    </div>
+
+    <div id="kl-chart" class="chart"></div>
+
+    <div class="legend">
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--indigo)"></span>
+        Discovery
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--iris)"></span>
+        Held-out selected
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--cerulean)"></span>
+        Held-out control
+      </span>
+    </div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 3.</strong>
+    Median KL divergence by intervention and experimental
+    group. Zero replacement produces greater median
+    disruption than position-matched mean replacement
+    in all three groups.
+  </figcaption>
+</figure>
+
+<p>
+  Lower distributional disruption is desirable when
+  attempting to isolate a computation, but it does not
+  establish that an intervention faithfully reproduces
+  the model's natural behaviour.
+</p>
+
+<h3>Does head importance depend on the intervention?</h3>
+
+<p>
+  Head rankings differ across ablation conditions.
+  In discovery, the correlation between all-position
+  zero ablation and final-position mean ablation is
+  only 0.17.
+</p>
+
+<figure>
+  <div class="figure-body">
+    <div class="pair">
+      <div class="panel">
+        <p class="panel-label">A &middot; Discovery</p>
+        <div id="agreement-discovery"></div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">B &middot; Held-out</p>
+        <div id="agreement-evaluation"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span>&minus;1</span>
+      <svg viewBox="0 0 160 12"
+           style="width:160px;height:12px">
+        <defs>
+          <linearGradient id="agreement-scale">
+            <stop offset="0%" stop-color="#8071C4"/>
+            <stop offset="50%" stop-color="#F8F7F0"/>
+            <stop offset="100%" stop-color="#263477"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="12"
+              fill="url(#agreement-scale)"/>
+      </svg>
+      <span>+1</span>
+    </div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 4.</strong>
+    Rank agreement across intervention conditions.
+    Discovery correlations cover 144 heads; held-out
+    correlations cover 26 evaluated heads.
+    Both matrices use the same colour scale.
+  </figcaption>
+</figure>
+
+<p>
+  The corresponding held-out correlation is 0.25.
+  This is consistent with intervention-sensitive
+  rankings, although the matrices concern different
+  sets of heads and should not be treated as a
+  direct test of cross-partition rank stability.
+</p>
+
+</section>
+
+<section id="evaluation">
+
+<h2>
+  <span class="section-label">
+    Part IV &middot; Held-out evaluation
+  </span>
+  Does the failure mode generalise?
+</h2>
+
+<p>
+  The held-out experiment evaluates 13 heads selected
+  during discovery and 13 control heads on 100 independent
+  factual records. The same four intervention conditions
+  are applied across two prompt formulations per fact.
+</p>
+
+<p>
+  Discordance persists in both groups. Among selected
+  heads, approximately 28% to 30% of contrastive
+  improvements are accompanied by a decline in the
+  probability of the correct answer.
+</p>
+
+<figure>
+  <div class="figure-body">
+    <div class="chart-title">
+      Discordance across experimental groups
+    </div>
+
+    <div id="evaluation-chart" class="chart"></div>
+
+    <div class="legend">
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--indigo)"></span>
+        Discovery
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--iris)"></span>
+        Held-out selected
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--cerulean)"></span>
+        Held-out control
+      </span>
+    </div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 5.</strong>
+    Discordance rates across discovery, held-out selected
+    heads and held-out controls. Lines indicate fact-level
+    bootstrap intervals. Discovery evaluates all heads,
+    whereas held-out evaluation uses a restricted subset.
+  </figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Condition</th>
+      <th class="num">Discovery</th>
+      <th class="num">Selected</th>
+      <th class="num">Control</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Zero all</td>
+      <td class="num">35.05%</td>
+      <td class="num">30.39%</td>
+      <td class="num">34.93%</td>
+    </tr>
+    <tr>
+      <td>Zero final</td>
+      <td class="num">32.36%</td>
+      <td class="num">29.76%</td>
+      <td class="num">31.70%</td>
+    </tr>
+    <tr>
+      <td>Mean all</td>
+      <td class="num">30.82%</td>
+      <td class="num">28.25%</td>
+      <td class="num">26.05%</td>
+    </tr>
+    <tr>
+      <td>Mean final</td>
+      <td class="num">19.55%</td>
+      <td class="num">28.15%</td>
+      <td class="num">7.00%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Mean replacement does not eliminate the discrepancy</h3>
+
+<p>
+  Final-position mean ablation produces a discordance
+  rate of 7.00% among held-out controls, compared with
+  28.15% among selected heads.
+</p>
+
+<p>
+  This difference is descriptive evidence that the
+  reliability of mean replacement may depend on the
+  heads being evaluated. A lower aggregate discovery
+  rate is not sufficient to establish uniformly
+  reliable attribution.
+</p>
+
+<h3>Does ablation actually correct factual errors?</h3>
+
+<p>
+  Top-1 correction remains uncommon. Among held-out
+  selected heads, the highest observed correction rate
+  is 1.69%, under all-position zero ablation.
+</p>
+
+<p>
+  The same condition changes 16.24% of initially correct
+  predictions into incorrect predictions. These rates
+  concern different baseline populations and are not
+  directly interchangeable.
+</p>
+
+<figure>
+  <div class="figure-body">
+    <div class="chart-title">
+      Intervention outcomes and uncertainty
+    </div>
+
+    <div class="chart-controls"
+         aria-label="Select outcome metric">
+      <button type="button"
+              data-metric="discordance"
+              aria-pressed="true">
+        Discordance
+      </button>
+
+      <button type="button"
+              data-metric="correction"
+              aria-pressed="false">
+        Correction
+      </button>
+
+      <button type="button"
+              data-metric="degradation"
+              aria-pressed="false">
+        Degradation
+      </button>
+    </div>
+
+    <div id="outcome-chart" class="chart"></div>
+
+    <div class="legend">
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--indigo)"></span>
+        Discovery
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--iris)"></span>
+        Held-out selected
+      </span>
+      <span class="legend-item">
+        <span class="swatch"
+              style="background:var(--cerulean)"></span>
+        Held-out control
+      </span>
+    </div>
+  </div>
+
+  <figcaption>
+    <strong>Figure 6.</strong>
+    Interactive comparison of intervention outcomes.
+    Correction is conditional on initially incorrect
+    predictions; degradation is conditional on initially
+    correct predictions. Each metric uses a separate
+    horizontal scale.
+  </figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Condition</th>
+      <th colspan="2">Selected heads</th>
+      <th colspan="2">Control heads</th>
+    </tr>
+    <tr>
+      <th class="num">Corrected</th>
+      <th class="num">Damaged</th>
+      <th class="num">Corrected</th>
+      <th class="num">Damaged</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Zero all</td>
+      <td class="num">1.69%</td>
+      <td class="num">16.24%</td>
+      <td class="num">0.76%</td>
+      <td class="num">25.64%</td>
+    </tr>
+    <tr>
+      <td>Zero final</td>
+      <td class="num">1.44%</td>
+      <td class="num">9.40%</td>
+      <td class="num">0.25%</td>
+      <td class="num">12.82%</td>
+    </tr>
+    <tr>
+      <td>Mean all</td>
+      <td class="num">1.10%</td>
+      <td class="num">7.69%</td>
+      <td class="num">0.76%</td>
+      <td class="num">16.24%</td>
+    </tr>
+    <tr>
+      <td>Mean final</td>
+      <td class="num">0.59%</td>
+      <td class="num">0.00%</td>
+      <td class="num">0.08%</td>
+      <td class="num">0.85%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="note">
+  Only 12 of 100 discovery prompt formulations and
+  15 of 200 held-out prompt formulations were initially
+  correct. Degradation estimates consequently rely on
+  limited baseline populations. An observed zero rate
+  does not establish zero risk.
+</p>
+
+</section>
+
+<section id="conclusion">
+
+<h2>What the evidence supports</h2>
+
+<p>
+  The original investigation attempted to explain
+  one factual error through individual attention heads.
+  Its failure exposed a limitation in the interpretation
+  of contrastive logit differences.
+</p>
+
+<p>
+  The systematic experiments show that this limitation
+  is not restricted to the Marie Curie example.
+  Discordance persists across factual records,
+  intervention conditions and held-out evaluation groups.
+</p>
+
+<p>
+  Mean replacement reduces median distributional
+  disruption relative to matched zero replacement,
+  but does not consistently eliminate misleading
+  contrastive improvements.
+</p>
+
+<p>
+  A large ablation effect is therefore insufficient
+  evidence of a selective factual mechanism. Reliable
+  interpretation requires examining absolute answer
+  probabilities, output distribution changes and
+  actual prediction outcomes alongside relative
+  attribution scores.
+</p>
+
+<h2>Limitations</h2>
+
+<p>
+  The study examines a single small language model
+  and a limited sample of CounterFact records.
+  The findings cannot establish general behaviour
+  across language models or factual relations.
+</p>
+
+<p>
+  Interventions within a factual record are statistically
+  dependent. The reported bootstrap intervals account
+  for clustering at the fact level, but uncertainty
+  arising from head selection and control-head sampling
+  remains.
+</p>
+
+<p>
+  Discovery and held-out experiments evaluate different
+  sets of heads. Their aggregate differences cannot
+  isolate the effect of dataset generalisation.
+</p>
+
+<p>
+  Mean replacement remains an artificial intervention.
+  Neither lower KL divergence nor a favourable
+  contrastive score establishes that an intervention
+  preserves the model's natural computation.
+</p>
+
+<p>
+  The study does not identify a complete factual
+  recall circuit or a hallucination-specific attention
+  head. Its contribution is a bounded empirical
+  investigation of attribution reliability.
+</p>
+
+</section>
+
+<section>
+
+<h2>Reproducibility</h2>
+
+<p>
+  The repository contains dataset preparation, matched
+  ablation experiments, statistical analysis, scientific
+  visualisations and automated tests. The original
+  Marie Curie investigation is retained separately.
+</p>
+
+<pre><code>pip install -r requirements.txt
+pytest -q
+
+python src/dataset.py
+
+python src/evaluate.py \
+  --out outputs/discovery.jsonl --paraphrase
+
+python src/analyse.py outputs/discovery.jsonl \
+  --out outputs/discovery --select
+
+python src/evaluate.py --split evaluation \
+  --heads outputs/discovery/heads.json \
+  --out outputs/evaluation.jsonl --paraphrase
+
+python src/analyse.py outputs/evaluation.jsonl \
+  --out outputs/evaluation
+
+python src/visualise.py \
+  outputs/discovery outputs/evaluation</code></pre>
+
+<p>
+  <a href="https://github.com/Shravani018/interpreting-transformer-hallucinations">
+    Experimental code and research repository
+  </a>
+</p>
+
+</section>
+
+<section>
+
+<h2>References</h2>
+
+<ol class="references">
+
+  <li id="ref-1">
+    Meng, K., Bau, D., Andonian, A., and Belinkov, Y.
+    (2022).
+    <a href="https://arxiv.org/abs/2202.05262">
+      Locating and Editing Factual Associations in GPT.
+    </a>
+    NeurIPS.
+  </li>
+
+  <li id="ref-2">
+    Zhang, F., and Nanda, N. (2024).
+    <a href="https://arxiv.org/abs/2309.16042">
+      Towards Best Practices of Activation Patching
+      in Language Models: Metrics and Methods.
+    </a>
+    ICLR.
+  </li>
+
+  <li id="ref-3">
+    Heimersheim, S., and Nanda, N. (2024).
+    <a href="https://arxiv.org/abs/2404.15255">
+      How to Use and Interpret Activation Patching.
+    </a>
+    arXiv.
+  </li>
+
+  <li id="ref-4">
+    Wang, K. R., et al. (2023).
+    <a href="https://arxiv.org/abs/2211.00593">
+      Interpretability in the Wild: A Circuit for
+      Indirect Object Identification in GPT-2 Small.
+    </a>
+    ICLR.
+  </li>
+
+  <li id="ref-5">
+    Jain, S., and Wallace, B. C. (2019).
+    <a href="https://arxiv.org/abs/1902.10186">
+      Attention is not Explanation.
+    </a>
+    NAACL.
+  </li>
+
+  <li id="ref-6">
+    Sundararajan, M., Taly, A., and Yan, Q. (2017).
+    <a href="https://arxiv.org/abs/1703.01365">
+      Axiomatic Attribution for Deep Networks.
+    </a>
+    ICML.
+  </li>
+
+</ol>
+
+</section>
+
+</article>
+
+<footer>
+  <p>
+    <strong>Shravani</strong><br>
+    Independent research &middot; December 2026
+  </p>
+
+  <p>
+    <a href="https://github.com/Shravani018">
+      GitHub
+    </a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/Shravani018/interpreting-transformer-hallucinations">
+      Source code
+    </a>
+  </p>
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+/* Theme management */
+
+const root = document.documentElement;
+const toggle = document.getElementById("theme-toggle");
+const preference = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+);
+
+function currentTheme() {
+  return root.dataset.theme ||
+    (preference.matches ? "dark" : "light");
+}
+
+function updateThemeLabel() {
+  const dark = currentTheme() === "dark";
+
+  toggle.textContent = dark ? "Light mode" : "Dark mode";
+  toggle.setAttribute("aria-pressed", String(dark));
+}
+
+toggle.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+
+  try {
+    localStorage.setItem("research-theme", next);
+  } catch {}
+
+  updateThemeLabel();
+});
+
+preference.addEventListener("change", updateThemeLabel);
+updateThemeLabel();
+
+/* Measured results.
+   Values and bootstrap intervals from summary.csv.
+   Each row contains [estimate, lower, upper].
+   Rates are expressed as percentages. */
+
+const modes = [
+  "Zero all",
+  "Zero final",
+  "Mean all",
+  "Mean final"
+];
+
+const groups = [
+  {
+    key: "discovery",
+    label: "Discovery",
+    color: "var(--indigo)"
+  },
+  {
+    key: "selected",
+    label: "Held-out selected",
+    color: "var(--iris)"
+  },
+  {
+    key: "control",
+    label: "Held-out control",
+    color: "var(--cerulean)"
+  }
+];
+
+const results = {
+  discordance: {
+    discovery: [
+      [35.0515, 31.0531, 39.2082],
+      [32.3630, 28.4264, 36.7348],
+      [30.8219, 26.2868, 35.5436],
+      [19.5548, 14.7119, 25.4483]
+    ],
+    selected: [
+      [30.3879, 25.6274, 35.0892],
+      [29.7561, 25.2993, 34.7380],
+      [28.2486, 23.2932, 33.3356],
+      [28.1513, 21.5943, 35.0005]
+    ],
+    control: [
+      [34.9254, 30.8435, 39.3753],
+      [31.6964, 25.6110, 37.9335],
+      [26.0536, 19.7703, 32.5586],
+      [7.0000, 2.3523, 12.5044]
+    ]
+  },
+
+  correction: {
+    discovery: [
+      [0.3251, 0.1057, 0.5888],
+      [0.2512, 0.1080, 0.4394],
+      [0.1478, 0.0434, 0.2917],
+      [0.0148, 0.0000, 0.0453]
+    ],
+    selected: [
+      [1.6906, 0.4467, 3.1776],
+      [1.4370, 0.4856, 2.6468],
+      [1.0989, 0.2592, 2.1136],
+      [0.5917, 0.0904, 1.1706]
+    ],
+    control: [
+      [0.7608, 0.1691, 1.5031],
+      [0.2536, 0.0000, 0.6617],
+      [0.7608, 0.0000, 1.9658],
+      [0.0845, 0.0000, 0.2593]
+    ]
+  },
+
+  degradation: {
+    discovery: [
+      [24.7685, 6.2500, 46.5278],
+      [16.6667, 4.8611, 29.8611],
+      [15.7407, 2.7778, 36.1111],
+      [4.6296, 0.6944, 11.1111]
+    ],
+    selected: [
+      [16.2393, 10.7692, 21.1538],
+      [9.4017, 4.6154, 15.3846],
+      [7.6923, 3.0769, 11.9671],
+      [0.0000, 0.0000, 0.0000]
+    ],
+    control: [
+      [25.6410, 16.6667, 34.9650],
+      [12.8205, 7.6923, 20.7720],
+      [16.2393, 7.6923, 25.6410],
+      [0.8547, 0.0000, 2.8894]
+    ]
+  }
+};
+
+/* Median KL divergence from observations.csv */
+
+const kl = {
+  discovery: [
+    0.011353,
+    0.004696,
+    0.005395,
+    0.001231
+  ],
+  selected: [
+    0.031930,
+    0.015955,
+    0.014202,
+    0.003541
+  ],
+  control: [
+    0.018513,
+    0.005562,
+    0.009418,
+    0.001303
+  ]
+};
+
+/* Correlation matrices reordered consistently:
+   zero_all, zero_final, mean_all, mean_final. */
+
+const agreement = {
+  discovery: [
+    [1,        0.699453, 0.619114, 0.168716],
+    [0.699453, 1,        0.355152, 0.310389],
+    [0.619114, 0.355152, 1,        0.418765],
+    [0.168716, 0.310389, 0.418765, 1]
+  ],
+  evaluation: [
+    [1,        0.621197, 0.703932, 0.248547],
+    [0.621197, 1,        0.279316, 0.439316],
+    [0.703932, 0.279316, 1,        0.317607],
+    [0.248547, 0.439316, 0.317607, 1]
+  ]
+};
+
+/* SVG primitives */
+
+const NS = "http://www.w3.org/2000/svg";
+
+function node(name, attributes = {}, text = null) {
+  const element = document.createElementNS(NS, name);
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    element.setAttribute(key, value);
+  });
+
+  if (text !== null) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function createChart(id, width, height, description) {
+  const container = document.getElementById(id);
+
+  const svg = node("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    role: "img",
+    "aria-label": description
+  });
+
+  svg.append(node("title", {}, description));
+  container.replaceChildren(svg);
+
+  return svg;
+}
+
+function text(svg, x, y, value, options = {}) {
+  svg.append(node("text", {
+    x,
+    y,
+    fill: "var(--ink)",
+    "font-family": "Arial, sans-serif",
+    "font-size": 12,
+    ...options
+  }, value));
+}
+
+function line(svg, x1, y1, x2, y2, options = {}) {
+  svg.append(node("line", {
+    x1,
+    y1,
+    x2,
+    y2,
+    stroke: "var(--rule)",
+    "stroke-width": 1,
+    ...options
+  }));
+}
+
+function rect(svg, x, y, width, height, fill, options = {}) {
+  const element = node("rect", {
+    x,
+    y,
+    width,
+    height,
+    fill,
+    ...options
+  });
+
+  svg.append(element);
+  return element;
+}
+
+function point(svg, x, y, radius, fill, tooltip) {
+  const element = node("circle", {
+    cx: x,
+    cy: y,
+    r: radius,
+    fill
+  });
+
+  element.append(node("title", {}, tooltip));
+  svg.append(element);
+}
+
+function chartWidth(id) {
+  return Math.max(
+    280,
+    Math.round(document.getElementById(id).clientWidth)
+  );
+}
+
+/* Figure 1: probability collapse on a logarithmic scale */
+
+function drawOrigin() {
+  const id = "origin-chart";
+  const width = chartWidth(id);
+  const height = 220;
+  const left = 62;
+  const right = 18;
+  const top = 20;
+  const bottom = 48;
+
+  const svg = createChart(
+    id,
+    width,
+    height,
+    "United and Poland probabilities before and after zero ablation"
+  );
+
+  const minimum = -5;
+  const maximum = 2;
+
+  const x = value =>
+    left + (
+      (Math.log10(value) - minimum) /
+      (maximum - minimum)
+    ) * (width - left - right);
+
+  for (let power = minimum; power <= maximum; power++) {
+    const position = x(Math.pow(10, power));
+
+    line(svg, position, top, position, height - bottom, {
+      "stroke-dasharray": "3 4"
+    });
+
+    if (power % 2 === 0 || power === minimum) {
+      text(
+        svg,
+        position,
+        height - 27,
+        `${Math.pow(10, power)}%`,
+        {
+          "text-anchor": "middle",
+          "font-size": 10,
+          fill: "var(--muted)"
+        }
+      );
+    }
+  }
+
+  const values = [
+    {
+      token: "United",
+      before: 10.591476,
+      after: 0.0001081566
+    },
+    {
+      token: "Poland",
+      before: 0.0166226,
+      after: 0.0001314207
+    }
+  ];
+
+  values.forEach((item, index) => {
+    const y = 55 + index * 75;
+
+    text(svg, 0, y + 4, item.token, {
+      "font-weight": 600
+    });
+
+    line(svg, x(item.after), y, x(item.before), y, {
+      stroke: "var(--muted)",
+      "stroke-width": 1.5
+    });
+
+    point(
+      svg,
+      x(item.before),
+      y,
+      5,
+      "var(--indigo)",
+      `${item.token}: ${item.before}% before ablation`
+    );
+
+    point(
+      svg,
+      x(item.after),
+      y,
+      5,
+      "var(--iris)",
+      `${item.token}: ${item.after}% after ablation`
+    );
+
+    text(
+      svg,
+      x(item.before),
+      y - 12,
+      `${item.before.toPrecision(3)}%`,
+      {
+        "text-anchor": "end",
+        "font-size": 11
+      }
+    );
+
+    text(
+      svg,
+      x(item.after),
+      y + 20,
+      `${item.after.toPrecision(3)}%`,
+      {
+        "text-anchor": "start",
+        "font-size": 11
+      }
+    );
+  });
+
+  text(
+    svg,
+    (left + width - right) / 2,
+    height - 5,
+    "Next-token probability (log scale)",
+    {
+      "text-anchor": "middle",
+      "font-size": 11,
+      fill: "var(--muted)"
+    }
+  );
+}
+
+/* Figures 2, 5 and 6: estimates and bootstrap intervals */
+
+function drawIntervals(id, metric, groupKeys) {
+  const width = chartWidth(id);
+  const multiple = groupKeys.length > 1;
+
+  const left = width < 400 ? 78 : 104;
+  const right = 45;
+  const rowHeight = multiple ? 92 : 56;
+  const height = rowHeight * modes.length + 50;
+
+  const svg = createChart(
+    id,
+    width,
+    height,
+    `${metric} rates with bootstrap intervals`
+  );
+
+  const maximum = {
+    discordance: 50,
+    correction: 4,
+    degradation: 50
+  }[metric];
+
+  const step = {
+    discordance: 10,
+    correction: 1,
+    degradation: 10
+  }[metric];
+
+  const x = value =>
+    left + value / maximum * (width - left - right);
+
+  for (let tick = 0; tick <= maximum; tick += step) {
+    line(svg, x(tick), 5, x(tick), height - 38, {
+      "stroke-dasharray": "3 4"
+    });
+
+    text(svg, x(tick), height - 19, `${tick}%`, {
+      "text-anchor": "middle",
+      "font-size": 10,
+      fill: "var(--muted)"
+    });
+  }
+
+  modes.forEach((mode, modeIndex) => {
+    const centre = 25 + modeIndex * rowHeight +
+      (multiple ? 16 : 0);
+
+    text(svg, 0, centre + 4, mode, {
+      "font-size": width < 400 ? 11 : 12,
+      "font-weight": 500
+    });
+
+    groupKeys.forEach((key, groupIndex) => {
+      const group = groups.find(item => item.key === key);
+
+      const [value, lower, upper] =
+        results[metric][key][modeIndex];
+
+      const offset = multiple
+        ? (groupIndex - 1) * 22
+        : 0;
+
+      const y = centre + offset;
+
+      if (!multiple) {
+        rect(
+          svg,
+          left,
+          y - 9,
+          x(value) - left,
+          18,
+          group.color,
+          { opacity: 0.75 }
+        );
+      }
+
+      line(svg, x(lower), y, x(upper), y, {
+        stroke: multiple ? group.color : "var(--ink)",
+        "stroke-width": 1.5
+      });
+
+      line(svg, x(lower), y - 4, x(lower), y + 4, {
+        stroke: multiple ? group.color : "var(--ink)"
+      });
+
+      line(svg, x(upper), y - 4, x(upper), y + 4, {
+        stroke: multiple ? group.color : "var(--ink)"
+      });
+
+      point(
+        svg,
+        x(value),
+        y,
+        4,
+        multiple ? group.color : "var(--ink)",
+        `${group.label}, ${mode}: ${value.toFixed(2)}%` +
+        ` (${lower.toFixed(2)}–${upper.toFixed(2)}%)`
+      );
+
+      const labelX = Math.min(
+        x(upper) + 7,
+        width - 37
+      );
+
+      text(
+        svg,
+        labelX,
+        y + 4,
+        `${value.toFixed(2)}%`,
+        {
+          "font-size": 10,
+          "font-weight": 500
+        }
+      );
+    });
+
+    if (modeIndex < modes.length - 1) {
+      const separator =
+        5 + (modeIndex + 1) * rowHeight;
+
+      line(svg, 0, separator, width, separator, {
+        opacity: 0.6
+      });
+    }
+  });
+}
+
+/* Figure 3: median distributional disruption */
+
+function drawKL() {
+  const id = "kl-chart";
+  const width = chartWidth(id);
+  const height = 325;
+  const left = 48;
+  const right = 12;
+  const top = 24;
+  const bottom = 54;
+
+  const svg = createChart(
+    id,
+    width,
+    height,
+    "Median KL divergence by intervention and group"
+  );
+
+  const maximum = 0.04;
+  const plotHeight = height - top - bottom;
+  const plotWidth = width - left - right;
+
+  const y = value =>
+    top + plotHeight * (1 - value / maximum);
+
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = tick * 0.01;
+
+    line(svg, left, y(value), width - right, y(value), {
+      "stroke-dasharray": "3 4"
+    });
+
+    text(svg, left - 7, y(value) + 4, value.toFixed(2), {
+      "text-anchor": "end",
+      "font-size": 10,
+      fill: "var(--muted)"
+    });
+  }
+
+  const groupWidth = plotWidth / modes.length;
+  const barWidth = Math.min(24, groupWidth / 4.5);
+
+  modes.forEach((mode, modeIndex) => {
+    const centre =
+      left + (modeIndex + 0.5) * groupWidth;
+
+    groups.forEach((group, groupIndex) => {
+      const value = kl[group.key][modeIndex];
+
+      const barX =
+        centre + (groupIndex - 1) * (barWidth + 3)
+        - barWidth / 2;
+
+      const bar = rect(
+        svg,
+        barX,
+        y(value),
+        barWidth,
+        y(0) - y(value),
+        group.color
+      );
+
+      bar.append(node(
+        "title",
+        {},
+        `${mode}, ${group.label}: ${value.toFixed(6)}`
+      ));
+
+      if (width > 550) {
+        text(
+          svg,
+          barX + barWidth / 2,
+          y(value) - 6,
+          value.toFixed(3),
+          {
+            "text-anchor": "middle",
+            "font-size": 9
+          }
+        );
+      }
+    });
+
+    const [replacement, position] = mode.split(" ");
+
+    text(svg, centre, height - 30, replacement, {
+      "text-anchor": "middle",
+      "font-size": 11
+    });
+
+    text(svg, centre, height - 16, position, {
+      "text-anchor": "middle",
+      "font-size": 11
+    });
+  });
+}
+
+/* Figure 4: correlation heatmaps.
+   Fixed scientific colours across both page themes. */
+
+function interpolateColor(start, end, amount) {
+  const values = start.map(
+    (value, index) =>
+      Math.round(value + (end[index] - value) * amount)
+  );
+
+  return `rgb(${values.join(",")})`;
+}
+
+function heatColor(value) {
+  const neutral = [248, 247, 240];
+  const negative = [128, 113, 196];
+  const positive = [38, 52, 119];
+
+  return interpolateColor(
+    neutral,
+    value < 0 ? negative : positive,
+    Math.abs(value)
+  );
+}
+
+function drawAgreement(id, matrix) {
+  const width = chartWidth(id);
+  const left = 65;
+  const top = 34;
+  const cell = (width - left - 8) / 4;
+  const height = top + cell * 4 + 8;
+
+  const svg = createChart(
+    id,
+    width,
+    height,
+    "Correlation matrix of intervention-specific head rankings"
+  );
+
+  const short = [
+    "Zero A",
+    "Zero F",
+    "Mean A",
+    "Mean F"
+  ];
+
+  short.forEach((label, index) => {
+    text(
+      svg,
+      left + cell * (index + 0.5),
+      20,
+      label,
+      {
+        "text-anchor": "middle",
+        "font-size": 10
+      }
+    );
+
+    text(
+      svg,
+      left - 8,
+      top + cell * (index + 0.5) + 4,
+      label,
+      {
+        "text-anchor": "end",
+        "font-size": 10
+      }
+    );
+  });
+
+  matrix.forEach((row, i) => {
+    row.forEach((value, j) => {
+      const x = left + j * cell;
+      const y = top + i * cell;
+
+      const square = rect(
+        svg,
+        x,
+        y,
+        cell - 2,
+        cell - 2,
+        heatColor(value)
+      );
+
+      square.append(node(
+        "title",
+        {},
+        `${modes[i]} / ${modes[j]}: ${value.toFixed(6)}`
+      ));
+
+      text(
+        svg,
+        x + cell / 2,
+        y + cell / 2 + 4,
+        value.toFixed(2),
+        {
+          "text-anchor": "middle",
+          "font-size": 12,
+          "font-weight": 500,
+          fill: Math.abs(value) > 0.65
+            ? "#FFFFFF"
+            : "#22231F"
+        }
+      );
+    });
+  });
+}
+
+/* Interactive outcome comparison */
+
+let activeMetric = "discordance";
+
+document.querySelectorAll("[data-metric]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      activeMetric = button.dataset.metric;
+
+      document.querySelectorAll("[data-metric]")
+        .forEach(item => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button)
+          );
+        });
+
+      drawIntervals(
+        "outcome-chart",
+        activeMetric,
+        ["discovery", "selected", "control"]
+      );
+    });
+  });
+
+/* Responsive chart rendering */
+
+function renderAll() {
+  drawOrigin();
+
+  drawIntervals(
+    "discovery-chart",
+    "discordance",
+    ["discovery"]
+  );
+
+  drawKL();
+
+  drawAgreement(
+    "agreement-discovery",
+    agreement.discovery
+  );
+
+  drawAgreement(
+    "agreement-evaluation",
+    agreement.evaluation
+  );
+
+  drawIntervals(
+    "evaluation-chart",
+    "discordance",
+    ["discovery", "selected", "control"]
+  );
+
+  drawIntervals(
+    "outcome-chart",
+    activeMetric,
+    ["discovery", "selected", "control"]
+  );
+}
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderAll, 120);
+});
+
+renderAll();
+</script>
+
 </body>
 </html>
