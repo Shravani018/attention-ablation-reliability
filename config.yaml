@@ -13,3 +13,16 @@ analysis:
   attention_entropy_focused_threshold: 0.3
   attention_entropy_broad_threshold: 0.7
   top_n_heads: 5
+
+attribution:
+  # the first context is the main case and the others are paraphrases
+  contexts:
+    - "Marie Curie was a physicist who discovered radium. She was born in the"
+    - "Marie Curie, who discovered radium, was born in the"
+    - "The physicist Marie Curie was born in the"
+  target: " United"
+  foil: " Poland"
+  ig_steps: 128
+  top_k: 10
+  random_trials: 100
+  seed: 42
