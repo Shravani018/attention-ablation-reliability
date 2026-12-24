@@ -24,7 +24,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Local model caches and weights
+# Model caches and weights
 .cache/
 models/
 checkpoints/
@@ -33,27 +33,14 @@ checkpoints/
 *.pth
 
 # Generated datasets
-/data/
+/data/*
+!/data/facts.json
 
 # Raw experimental outputs
 /outputs/*.jsonl
 /outputs/**/observations.csv
-/outputs/head_validation.json
 
 # Temporary exports
-/research_results.zip
+*.zip
 *.tmp
 *.log
-
-# Published analysis and scientific figures remain tracked
-!/outputs/discovery/
-!/outputs/evaluation/
-!/outputs/discovery/summary.csv
-!/outputs/discovery/head_effects.csv
-!/outputs/discovery/agreement.csv
-!/outputs/discovery/heads.json
-!/outputs/discovery/*.svg
-!/outputs/evaluation/summary.csv
-!/outputs/evaluation/head_effects.csv
-!/outputs/evaluation/agreement.csv
-!/outputs/evaluation/*.svg
