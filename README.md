@@ -1,18 +1,17 @@
-
 ## 🔬 attention-ablation-reliability 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Model-GPT--Neo--125M-navy" />
-  <img src="https://img.shields.io/badge/Method-Mechanistic_Interpretability-purple" />
-  <img src="https://img.shields.io/badge/Benchmark-CounterFact-brown" />
-  <img src="https://img.shields.io/badge/Interventions-78%2C400-navy" />
+  <img src="https://img.shields.io/badge/Model-GPT--Neo--125M-263477" />
+  <img src="https://img.shields.io/badge/Method-Mechanistic_Interpretability-8071C4" />
+  <img src="https://img.shields.io/badge/Benchmark-CounterFact-B4A9DE" />
+  <img src="https://img.shields.io/badge/Interventions-78%2C400-171816" />
 </p>
 
 An empirical study of attention head ablation in GPT-Neo-125M, examining whether contrastive logit improvements reflect factual recall or prediction disruption. The investigation comprises 78,400 interventions, held-out evaluation and fact-level bootstrap analysis.
 
 [Research report](https://shravani018.github.io/attention-ablation-reliability/)
 
-## Motivation
+#### Motivation
 
 The investigation began with an incorrect prediction concerning Marie Curie's birthplace. Zeroing attention head L6H6 reversed the model's preference for "United" over "Poland", but substantially reduced the probability of both answers.
 
@@ -20,7 +19,7 @@ Mean replacement produced negligible effects for L6H6, while L0H5 exhibited prom
 
 The original hypothesis was withdrawn. The study instead examines how frequently attention head ablation produces misleading evidence of factual improvement.
 
-## Experimental Design
+#### Experimental Design
 
 The study uses GPT-Neo-125M and 200 CounterFact records across five factual relations, partitioned into subject-disjoint reference, discovery and evaluation sets.
 
@@ -44,7 +43,7 @@ Four intervention conditions independently vary replacement value and interventi
 
 Thirteen heads are selected from the union of the five highest mean-score effects per intervention condition. Held-out evaluation compares these heads with thirteen control heads.
 
-## Discovery Results
+#### Discovery Results
 
 | Intervention | Discordance | Correction | Degradation | Median KL |
 |---|---:|---:|---:|---:|
@@ -57,11 +56,11 @@ Between 19.55% and 35.05% of qualifying contrastive improvements coincide with d
 
 All-position zero ablation produces the greatest median distributional disruption. Head rankings also depend on intervention design: Spearman correlation between all-position zero and final-position mean ablation is 0.169.
 
-## Held-out Evaluation
+#### Held-out Evaluation
 
 The discrepancy between relative and absolute factual improvement persists on independent factual records.
 
-### Discordance
+#### Discordance
 
 | Intervention | Discovery | Selected heads | Control heads |
 |---|---:|---:|---:|
@@ -72,7 +71,7 @@ The discrepancy between relative and absolute factual improvement persists on in
 
 Final-position mean ablation produces lower discordance among control heads than selected heads. Its lower aggregate discovery rate does not establish uniformly reliable attribution.
 
-### Factual Correction and Degradation
+#### Factual Correction and Degradation
 
 | Intervention | Selected correction | Selected degradation | Control correction | Control degradation |
 |---|---:|---:|---:|---:|
@@ -83,7 +82,7 @@ Final-position mean ablation produces lower discordance among control heads than
 
 Top-1 factual correction remains uncommon. Correction and degradation are conditional on different baseline populations and are not directly interchangeable.
 
-## Findings
+#### Findings
 
 - Contrastive logit improvement is insufficient evidence of improved factual recall.
 - The discrepancy persists across intervention conditions and held-out factual records.
@@ -93,7 +92,7 @@ Top-1 factual correction remains uncommon. Correction and degradation are condit
 
 The findings support evaluating causal interventions through complementary metrics rather than relying exclusively on contrastive logit differences. They do not establish a hallucination-specific attention head or a complete factual recall circuit.
 
-## Methods
+#### Methods
 
 The contrastive score is the correct-token logit minus the foil-token logit. Intervention effects are measured relative to the unmodified model.
 
@@ -110,7 +109,7 @@ Correction and degradation are conditional on incorrect and correct baseline top
 
 Uncertainty intervals use 1,000 fact-level bootstrap resamples to account for dependence between interventions on the same factual record.
 
-## Reproduce
+#### Reproduce
 
 ```bash
 pip install -r requirements.txt
@@ -129,9 +128,8 @@ python src/analyse.py outputs/evaluation.jsonl --out outputs/evaluation
 python src/visualise.py outputs/discovery outputs/evaluation
 ```
 
-Figure generation uses the non-interactive Matplotlib Agg backend.
 
-## Repository
+#### Repository
 
 ```text
 attention-ablation-reliability/
@@ -163,9 +161,9 @@ attention-ablation-reliability/
 
 The original Marie Curie investigation is retained separately to document the progression from the exploratory hypothesis to the systematic study.
 
-Published summary statistics, head effects, ranking correlations and scientific figures accompany the experimental pipeline. Raw JSONL logs and uncompressed observations are excluded from version control.
+Published summary statistics, head effects, ranking correlations and scientific figures accompany the experimental pipeline.
 
-## Limitations
+#### Limitations
 
 - The investigation covers one small language model and a limited sample of factual associations.
 - Only 3 of 50 discovery and 9 of 100 held-out primary prompts have correct baseline top-1 predictions, limiting the reliability of degradation estimates.
@@ -175,7 +173,7 @@ Published summary statistics, head effects, ranking correlations and scientific 
 - Mean replacement is an artificial intervention and is not guaranteed to preserve natural computation.
 - No activation or path patching is performed to establish a complete causal circuit.
 
-## References
+#### References
 
 - Meng et al. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262). NeurIPS.
 - Zhang and Nanda (2024). [Towards Best Practices of Activation Patching in Language Models: Metrics and Methods](https://arxiv.org/abs/2309.16042). ICLR.
